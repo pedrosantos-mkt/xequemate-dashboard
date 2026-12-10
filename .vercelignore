@@ -1,0 +1,6 @@
+# sem .gitignore aqui de propósito: a CLI da Vercel precisa enviar o site/data.json gerado na hora
+node_modules
+.env.local
+raw
+prototipo-*.png
+site/teste.html

@@ -1,0 +1,8 @@
+raw/
+.vercel
+.DS_Store
+__pycache__/
+.env*
+site/data.json
+node_modules/
+site/thumbs/

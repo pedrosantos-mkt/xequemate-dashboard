@@ -1,0 +1,52 @@
+name: Relógio do painel
+
+# O "schedule" do GitHub atrasa e pula rodadas (chegou a 1 por dia). Este relógio fica
+# esperando dentro de uma rodada até o próximo horário, dispara a atualização e
+# se reinicia sozinho. Repo público = minutos ilimitados. O schedule abaixo só
+# religa a corrente se ela cair (uma rodada nova cancela a anterior).
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '17 10,22 * * *'
+
+concurrency:
+  group: relogio
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Esperar o próximo horário e disparar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          agora=$(TZ=America/Sao_Paulo date +%s)
+          hoje=$(TZ=America/Sao_Paulo date +%F)
+          prox=""
+          for d in 0 1; do
+            dia=$(TZ=America/Sao_Paulo date -d "$hoje +$d day" +%F)
+            for h in 06:47 09:47 12:47 15:47 18:47 21:47; do
+              t=$(TZ=America/Sao_Paulo date -d "$dia $h" +%s)
+              if [ "$t" -gt $((agora + 60)) ]; then prox=$t; break 2; fi
+            done
+          done
+          espera=$((prox - agora)); limite=$((330 * 60))
+          echo "Próximo horário: $(TZ=America/Sao_Paulo date -d @$prox '+%d/%m %H:%M') (em $((espera / 60)) min)"
+          if [ "$espera" -gt "$limite" ]; then
+            sleep "$limite"
+          else
+            sleep "$espera"
+            gh workflow run atualizar.yml -R "$REPO" && echo "Atualização disparada"
+          fi
+      - name: Religar o relógio
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run relogio.yml -R "${{ github.repository }}"
