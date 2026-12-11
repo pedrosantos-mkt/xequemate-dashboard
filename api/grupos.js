@@ -14,8 +14,10 @@ async function ler() {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   // editavel: só há como salvar quando o projeto tem o PIN e o Blob configurados
-  const editavel = !!((process.env.GRUPOS_PIN || '').trim() && process.env.BLOB_READ_WRITE_TOKEN);
-  if (req.method === 'GET') return res.status(200).json({ ...((await ler()) || {}), editavel });
+  // falta: o que ainda não está configurado no projeto (só os nomes, nunca os valores)
+  const falta = [!(process.env.GRUPOS_PIN || '').trim() && 'GRUPOS_PIN', !process.env.BLOB_READ_WRITE_TOKEN && 'BLOB_READ_WRITE_TOKEN'].filter(Boolean);
+  const editavel = !falta.length;
+  if (req.method === 'GET') return res.status(200).json({ ...((await ler()) || {}), editavel, ...(falta.length ? { falta } : {}) });
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const pin = (process.env.GRUPOS_PIN || '').trim();
