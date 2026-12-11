@@ -111,7 +111,7 @@ tr.hj td{color:var(--tx2)}
 .sm{font-size:11px;color:var(--tx3)}
 .mn{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:-8px 0 14px;background:var(--bg);border-bottom:1px solid var(--line)}.mn::-webkit-scrollbar{display:none}.mn a{flex:none;font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);text-decoration:none;padding:9px 12px;border:1px solid var(--line2);border-radius:999px;white-space:nowrap}.mn a:hover{color:var(--tx)}.mn a.on{color:var(--onacc);background:var(--gold);border-color:var(--gold)}#app section{scroll-margin-top:64px}
 .cc a.im{display:block;position:relative;text-decoration:none}.cc .im .ig{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(13,13,13,.82);color:#fff;font:600 11px/1 var(--fm);letter-spacing:.02em;opacity:.92}.cc a.im:hover .ig{background:var(--acao);color:#0D0D0D;opacity:1}
-.gp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gp .v{font-size:34px}.gp .s em{color:var(--tx3);font-style:normal}.ge{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gi{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 12px}.gi span{font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}.gi input,#gpin{min-width:0;width:100%;background:transparent;border:0;color:var(--tx);font:600 16px var(--fm);outline:0;text-align:right}.gi:focus-within,#gpin:focus{border-color:var(--gold)}.gx{flex:none;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--tx3);font-size:18px;line-height:1;cursor:pointer}.gx:hover{background:var(--line2);color:var(--tx)}.ga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#gpin{width:110px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px}.gm{font-size:13px;color:var(--tx2)}
+.gp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gp .v{font-size:34px}.gp .s em{color:var(--tx3);font-style:normal}.ge{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gi{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 12px}.gi span{font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}.gi input,#gpin{min-width:0;width:100%;background:transparent;border:0;color:var(--tx);font:600 16px var(--fm);outline:0;text-align:right}.gi:focus-within,#gpin:focus{border-color:var(--gold)}.gx{flex:none;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--tx3);font-size:18px;line-height:1;cursor:pointer}.gx:hover{background:var(--line2);color:var(--tx)}.ga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#gpin{width:110px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px}.gm{font-size:13px;color:var(--tx2)}
 .vxg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.vx .v{font-size:28px}.vx .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}.vx .gr div{font-size:12px;color:var(--tx3)}.vx .gr b{display:block;font:600 18px var(--fm);letter-spacing:-.03em;color:var(--tx);margin-top:2px}.vx .gr b.g{color:var(--good)}.vx .gr b.b{color:var(--bad)}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .pk .pb .v{font-size:24px}
@@ -168,7 +168,7 @@ tr.hj td{color:var(--tx2)}
   tr.tot td{border:0}
 }
 @media (max-width:1000px){.cg{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:900px){.mapg{grid-template-columns:1fr}}
+@media (max-width:900px){.mapg,.gp{grid-template-columns:1fr}}
 @media (max-width:700px){.vxg,.gp{grid-template-columns:1fr}.tk .bc{display:none}.tk .inf{gap:10px 14px;padding:12px 14px;min-width:0}.tk .inf b{font-size:13px}.hd{gap:8px}.tk .lg{padding:12px 14px}.tk .lg .vb{font-size:15px}.tk .lg .a,.tk .lg .ed{font-size:7px;letter-spacing:.16em}.faixa{font-size:10.5px}.wrap{padding:0 16px}.proj,.pk{grid-template-columns:1fr}.cg{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:4px}.fr .q{text-align:left}.card{padding:16px}.ct .t2{font-size:24px}}
 .err{padding:40px;text-align:center;color:var(--tx2)}
 </style>
@@ -235,6 +235,8 @@ async function carrega(nc){
   desenha();
 }
 // rótulos dos grupos de WhatsApp: numera só quando há mais de um do mesmo tipo
+// ids padrão dos grupos pela posição dentro do tipo (q1, q2, d1…), para contagens salvas antes de existir id
+function gids(ts){const k={q:0,d:0};return ts.map(t=>{const x=t==='d'?'d':'q';return x+(++k[x])})}
 function grotulos(ts){const tot={q:0,d:0},k={q:0,d:0};ts.forEach(t=>tot[t]++);return ts.map(t=>{k[t]++;return(t==='q'?'Qualificados':'Desqualificados')+(tot[t]>1?' '+k[t]:'')})}
 function agg(rows){const o={sp:0,im:0,cl:0,lpv:0};for(const r of rows){o.sp+=r[5];o.im+=r[6];o.cl+=r[7];o.lpv+=r[8]}return o}
 function ldsum(ls){return{n:ls.length,q:ls.reduce((s,l)=>s+l[5],0)}}
@@ -288,19 +290,24 @@ function desenha(){
   // grupos de WhatsApp: contagem digitada no painel (api/grupos), % calculada sozinha.
   // Cada grupo tem um tipo: 'q' (leads qualificados) ou 'd' (desqualificados). O painel começa com um de cada
   // (grupos.tipos no metas.json) e dá para criar outros dos dois tipos; a entrada é medida contra o público do tipo.
+  // Saída = quanto cada grupo caiu em relação ao maior número já registrado nele (histórico de uma contagem por dia,
+  // guardado pela api/grupos). Cada grupo tem um id fixo (q1, d1…) para o histórico não se perder ao criar ou remover grupos.
   {const g0=GR||D.cfg.grupos||{},ct=(D.cfg.grupos||{}).tipos||['q','d'];let mem=g0.membros||[],tp=g0.tipos;
    if(!tp||tp.length!==mem.length){if(!mem.length||mem.length===ct.length){tp=ct;mem=ct.map((_,i)=>+mem[i]||0)}else tp=mem.map(()=>'q')}
-   const gs=tp.map((t,i)=>({t:t==='d'?'d':'q',v:+mem[i]||0})),rots=grotulos(gs.map(g=>g.t));
+   const ids=g0.ids&&g0.ids.length===mem.length?g0.ids:gids(tp),hist=g0.hist||[];
+   const gs=tp.map((t,i)=>{const v=+mem[i]||0,id=ids[i];return{t:t==='d'?'d':'q',v,id,pk:Math.max(v,...hist.map(x=>+(x.m||{})[id]||0))}}),rots=grotulos(gs.map(g=>g.t));
+   const sm=(f,t)=>gs.reduce((x,g)=>x+(!t||g.t===t?f(g):0),0),fpk=g=>g.pk,fsai=g=>g.pk-g.v,temH=hist.length>1;
    const tl=D.leads.length,tq=D.leads.reduce((x,l)=>x+l[5],0);
    const sq=gs.reduce((x,g)=>x+(g.t==='q'?g.v:0),0),sd=gs.reduce((x,g)=>x+(g.t==='d'?g.v:0),0),t=sq+sd;
-   const lin=(g,i)=>`<label class="gi" data-t="${g.t}"><span>${rots[i]}</span><input type="number" min="0" inputmode="numeric" value="${g.v||''}"><button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo">×</button></label>`;
+   const lin=(g,i)=>`<label class="gi" data-t="${g.t}" data-id="${g.id}"><span>${rots[i]}</span><input type="number" min="0" inputmode="numeric" value="${g.v||''}"><button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo">×</button></label>`;
    h+=`<section class="card grp"><div class="ct"><h2>Grupos de WhatsApp</h2><span class="r">${g0.atualizado?'contagem de '+g0.atualizado:'sem contagem'}</span>${GAPI?`<button class="btn out" id="ged" style="margin-left:12px">${GED?'Cancelar':'Editar contagem'}</button>`:''}</div>
    <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${gs.length} grupos)</em></div><div class="s2">${gs.map((g,i)=>rots[i]+' '+nf(g.v)).join(' · ')}</div></div>
-   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div><div class="s2">Qualificados ${P(dv(sq*100,tq),0)} (${nf(sq)} de ${nf(tq)} leads qualificados) · Desqualificados ${P(dv(sd*100,tl-tq),0)} (${nf(sd)} de ${nf(tl-tq)} não qualificados)</div></div></div>
+   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div><div class="s2">Qualificados ${P(dv(sq*100,tq),0)} (${nf(sq)} de ${nf(tq)} leads qualificados) · Desqualificados ${P(dv(sd*100,tl-tq),0)} (${nf(sd)} de ${nf(tl-tq)} não qualificados)</div></div>
+   <div class="pb"><div class="v">${temH?P(dv(sm(fsai)*100,sm(fpk)),1):'—'}</div><div class="s">Taxa de saída <em>${temH?`(${nf(sm(fsai))} saíram · pico de ${nf(sm(fpk))})`:'(aparece a partir da 2ª contagem)'}</em></div>${temH?`<div class="s2">Qualificados ${P(dv(sm(fsai,'q')*100,sm(fpk,'q')),1)} (${nf(sm(fsai,'q'))} de ${nf(sm(fpk,'q'))}) · Desqualificados ${P(dv(sm(fsai,'d')*100,sm(fpk,'d')),1)} (${nf(sm(fsai,'d'))} de ${nf(sm(fpk,'d'))})</div>`:''}</div></div>
    ${GED?`<form class="ge" id="gf"><div class="gl" id="gl">${gs.map(lin).join('')}</div>
      <div class="ga"><button type="button" class="btn out" data-add="q">+ Grupo de qualificados</button><button type="button" class="btn out" data-add="d">+ Grupo de desqualificados</button></div>
      <div class="ga"><input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
-     <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo. Se abrir um grupo novo, crie o campo dele com os botões acima. O total e a porcentagem são calculados sozinhos e todos que abrem o painel passam a ver o número novo.</div></form>`:''}
+     <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo hoje. Se abrir um grupo novo, crie o campo dele com os botões acima. O total, a entrada e a saída são calculados sozinhos e todos que abrem o painel passam a ver o número novo. A saída compara cada grupo com o maior número já registrado nele.</div></form>`:''}
    </section>`;}
 
   // dia a dia
@@ -445,9 +452,9 @@ function desenha(){
       const novo=d.firstChild,mesmos=its().filter(l=>l.dataset.t===t),ult=mesmos[mesmos.length-1];
       if(ult)ult.after(novo);else if(t==='q')$('#gl').prepend(novo);else $('#gl').appendChild(novo);liga();novo.querySelector('input').focus()});
     gf.onsubmit=async e=>{e.preventDefault();const m=$('#gm');m.textContent='Salvando…';m.className='gm';
-      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:vals(),tipos:tps()})});const j=await r.json();
+      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:vals(),tipos:tps(),ids:its().map(l=>l.dataset.id||'')})});const j=await r.json();
         if(!r.ok||!j.ok){m.textContent=j.erro||'Não consegui salvar';m.className='gm b';return}
-        GR={membros:j.membros,tipos:j.tipos,atualizado:j.atualizado};GED=false;desenha();$('.grp').scrollIntoView({block:'nearest'})}
+        GR={membros:j.membros,tipos:j.tipos,ids:j.ids,atualizado:j.atualizado,hist:j.hist};GED=false;desenha();$('.grp').scrollIntoView({block:'nearest'})}
       catch(err){m.textContent='Sem conexão, tente de novo';m.className='gm b'}}}}
 }
 
