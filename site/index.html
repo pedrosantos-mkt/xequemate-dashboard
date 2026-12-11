@@ -284,15 +284,17 @@ function desenha(){
    </div><div class="foot">Média ${R(dv(all.sp,dcap))}/dia · Custo/lead qualificado projetado ${R(dv(pi,pq))} · captação de ${ddmm(D.cfg.inicio)} a ${ddmm(D.cfg.fim)}</div></section>`;}
 
   // grupos de WhatsApp: contagem digitada no painel (api/grupos), % calculada sozinha.
-  // Com grupos.nomes no metas.json os grupos são fixos e nomeados (aqui: Qualificados e Desqualificados).
+  // Com grupos.nomes no metas.json os grupos são fixos e nomeados; grupos.qualificado diz quais são de leads qualificados
+  // (aqui: Qualificados 1, Qualificados 2 e Desqualificados), para a entrada ser medida contra o público certo.
   {const gn=(D.cfg.grupos||{}).nomes||null,g0=GR||D.cfg.grupos||{membros:[]};
    const g={...g0,membros:gn?gn.map((_,i)=>+(g0.membros||[])[i]||0):(g0.membros||[])};
    const rot=i=>gn?gn[i]:'Grupo '+(i+1);const tl=D.leads.length,tq=D.leads.reduce((x,l)=>x+l[5],0);
+   const gq=(D.cfg.grupos||{}).qualificado||null,sq=gq?g.membros.reduce((x,v,i)=>x+(gq[i]?v:0),0):0,sd=gq?g.membros.reduce((x,v,i)=>x+(gq[i]?0:v),0):0;
    const lin=(v,i)=>`<label class="gi"><span>${rot(i)}</span><input type="number" min="0" inputmode="numeric" value="${v}">${gn?'':`<button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo ${i+1}">×</button>`}</label>`;
    const t=g.membros.reduce((x,y)=>x+y,0);
    h+=`<section class="card grp"><div class="ct"><h2>Grupos de WhatsApp</h2><span class="r">${g.atualizado?'contagem de '+g.atualizado:'sem contagem'}</span>${GAPI?`<button class="btn out" id="ged" style="margin-left:12px">${GED?'Cancelar':'Editar contagem'}</button>`:''}</div>
    <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${g.membros.length} grupos)</em></div>${gn?`<div class="s2">${gn.map((n,i)=>n+' '+nf(g.membros[i])).join(' · ')}</div>`:''}</div>
-   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div>${gn&&gn.length===2?`<div class="s2">${gn[0]} ${P(dv(g.membros[0]*100,tq),0)} (${nf(g.membros[0])} de ${nf(tq)} leads qualificados) · ${gn[1]} ${P(dv(g.membros[1]*100,tl-tq),0)} (${nf(g.membros[1])} de ${nf(tl-tq)} não qualificados)</div>`:''}</div></div>
+   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div>${gn&&gq?`<div class="s2">Qualificados ${P(dv(sq*100,tq),0)} (${nf(sq)} de ${nf(tq)} leads qualificados) · Desqualificados ${P(dv(sd*100,tl-tq),0)} (${nf(sd)} de ${nf(tl-tq)} não qualificados)</div>`:''}</div></div>
    ${GED?`<form class="ge" id="gf"><div class="gl" id="gl">${(g.membros.length?g.membros:[0]).map(lin).join('')}</div>
      <div class="ga">${gn?'':'<button type="button" class="btn out" id="gadd">+ Adicionar grupo</button>'}<input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
      <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo. O total e a porcentagem são calculados sozinhos e todos que abrem o painel passam a ver o número novo.</div></form>`:''}
