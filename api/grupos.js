@@ -22,11 +22,15 @@ module.exports = async (req, res) => {
   const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
   const pin = (process.env.GRUPOS_PIN || '').trim();
   if (!pin || String(b.pin || '').trim() !== pin) return res.status(401).json({ ok: false, erro: 'PIN incorreto' });
-  const membros = (Array.isArray(b.membros) ? b.membros : []).map(Number).filter(n => Number.isFinite(n) && n >= 0 && n < 1e6).map(Math.round).slice(0, 30);
+  // tipos (opcional): 'q' = grupo de leads qualificados, 'd' = de desqualificados, na mesma ordem de membros
+  const tiposIn = Array.isArray(b.tipos) ? b.tipos : null;
+  const pares = (Array.isArray(b.membros) ? b.membros : []).map((n, i) => ({ n: Number(n), t: tiposIn && tiposIn[i] === 'd' ? 'd' : 'q' }))
+    .filter(x => Number.isFinite(x.n) && x.n >= 0 && x.n < 1e6).slice(0, 30);
+  const membros = pares.map(x => Math.round(x.n));
   if (!membros.length) return res.status(400).json({ ok: false, erro: 'Informe ao menos um grupo' });
   const agora = new Date(Date.now() - 3 * 3600e3);
   const p = n => String(n).padStart(2, '0');
-  const dado = { membros, atualizado: `${p(agora.getUTCDate())}/${p(agora.getUTCMonth() + 1)} às ${p(agora.getUTCHours())}h${p(agora.getUTCMinutes())}` };
+  const dado = { membros, ...(tiposIn ? { tipos: pares.map(x => x.t) } : {}), atualizado: `${p(agora.getUTCDate())}/${p(agora.getUTCMonth() + 1)} às ${p(agora.getUTCHours())}h${p(agora.getUTCMinutes())}` };
   await put(ARQ, JSON.stringify(dado), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json' });
   return res.status(200).json({ ok: true, ...dado });
 };

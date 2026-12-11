@@ -234,6 +234,8 @@ async function carrega(nc){
   $('#d0').value=F.a;$('#d1').value=F.b;$('#d0').min=$('#d1').min=D.cfg.inicio;$('#d0').max=$('#d1').max=D.cfg.fim;
   desenha();
 }
+// rótulos dos grupos de WhatsApp: numera só quando há mais de um do mesmo tipo
+function grotulos(ts){const tot={q:0,d:0},k={q:0,d:0};ts.forEach(t=>tot[t]++);return ts.map(t=>{k[t]++;return(t==='q'?'Qualificados':'Desqualificados')+(tot[t]>1?' '+k[t]:'')})}
 function agg(rows){const o={sp:0,im:0,cl:0,lpv:0};for(const r of rows){o.sp+=r[5];o.im+=r[6];o.cl+=r[7];o.lpv+=r[8]}return o}
 function ldsum(ls){return{n:ls.length,q:ls.reduce((s,l)=>s+l[5],0)}}
 const by=(arr,kf)=>{const m=new Map();for(const x of arr){const k=kf(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m};
@@ -284,20 +286,21 @@ function desenha(){
    </div><div class="foot">Média ${R(dv(all.sp,dcap))}/dia · Custo/lead qualificado projetado ${R(dv(pi,pq))} · captação de ${ddmm(D.cfg.inicio)} a ${ddmm(D.cfg.fim)}</div></section>`;}
 
   // grupos de WhatsApp: contagem digitada no painel (api/grupos), % calculada sozinha.
-  // Com grupos.nomes no metas.json os grupos são fixos e nomeados; grupos.qualificado diz quais são de leads qualificados
-  // (aqui: Qualificados 1, Qualificados 2 e Desqualificados), para a entrada ser medida contra o público certo.
-  {const gn=(D.cfg.grupos||{}).nomes||null,g0=GR||D.cfg.grupos||{membros:[]};
-   const g={...g0,membros:gn?gn.map((_,i)=>+(g0.membros||[])[i]||0):(g0.membros||[])};
-   const rot=i=>gn?gn[i]:'Grupo '+(i+1);const tl=D.leads.length,tq=D.leads.reduce((x,l)=>x+l[5],0);
-   const gq=(D.cfg.grupos||{}).qualificado||null,sq=gq?g.membros.reduce((x,v,i)=>x+(gq[i]?v:0),0):0,sd=gq?g.membros.reduce((x,v,i)=>x+(gq[i]?0:v),0):0;
-   const lin=(v,i)=>`<label class="gi"><span>${rot(i)}</span><input type="number" min="0" inputmode="numeric" value="${v}">${gn?'':`<button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo ${i+1}">×</button>`}</label>`;
-   const t=g.membros.reduce((x,y)=>x+y,0);
-   h+=`<section class="card grp"><div class="ct"><h2>Grupos de WhatsApp</h2><span class="r">${g.atualizado?'contagem de '+g.atualizado:'sem contagem'}</span>${GAPI?`<button class="btn out" id="ged" style="margin-left:12px">${GED?'Cancelar':'Editar contagem'}</button>`:''}</div>
-   <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${g.membros.length} grupos)</em></div>${gn?`<div class="s2">${gn.map((n,i)=>n+' '+nf(g.membros[i])).join(' · ')}</div>`:''}</div>
-   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div>${gn&&gq?`<div class="s2">Qualificados ${P(dv(sq*100,tq),0)} (${nf(sq)} de ${nf(tq)} leads qualificados) · Desqualificados ${P(dv(sd*100,tl-tq),0)} (${nf(sd)} de ${nf(tl-tq)} não qualificados)</div>`:''}</div></div>
-   ${GED?`<form class="ge" id="gf"><div class="gl" id="gl">${(g.membros.length?g.membros:[0]).map(lin).join('')}</div>
-     <div class="ga">${gn?'':'<button type="button" class="btn out" id="gadd">+ Adicionar grupo</button>'}<input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
-     <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo. O total e a porcentagem são calculados sozinhos e todos que abrem o painel passam a ver o número novo.</div></form>`:''}
+  // Cada grupo tem um tipo: 'q' (leads qualificados) ou 'd' (desqualificados). O painel começa com um de cada
+  // (grupos.tipos no metas.json) e dá para criar outros dos dois tipos; a entrada é medida contra o público do tipo.
+  {const g0=GR||D.cfg.grupos||{},ct=(D.cfg.grupos||{}).tipos||['q','d'];let mem=g0.membros||[],tp=g0.tipos;
+   if(!tp||tp.length!==mem.length){if(!mem.length||mem.length===ct.length){tp=ct;mem=ct.map((_,i)=>+mem[i]||0)}else tp=mem.map(()=>'q')}
+   const gs=tp.map((t,i)=>({t:t==='d'?'d':'q',v:+mem[i]||0})),rots=grotulos(gs.map(g=>g.t));
+   const tl=D.leads.length,tq=D.leads.reduce((x,l)=>x+l[5],0);
+   const sq=gs.reduce((x,g)=>x+(g.t==='q'?g.v:0),0),sd=gs.reduce((x,g)=>x+(g.t==='d'?g.v:0),0),t=sq+sd;
+   const lin=(g,i)=>`<label class="gi" data-t="${g.t}"><span>${rots[i]}</span><input type="number" min="0" inputmode="numeric" value="${g.v||''}"><button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo">×</button></label>`;
+   h+=`<section class="card grp"><div class="ct"><h2>Grupos de WhatsApp</h2><span class="r">${g0.atualizado?'contagem de '+g0.atualizado:'sem contagem'}</span>${GAPI?`<button class="btn out" id="ged" style="margin-left:12px">${GED?'Cancelar':'Editar contagem'}</button>`:''}</div>
+   <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${gs.length} grupos)</em></div><div class="s2">${gs.map((g,i)=>rots[i]+' '+nf(g.v)).join(' · ')}</div></div>
+   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div><div class="s2">Qualificados ${P(dv(sq*100,tq),0)} (${nf(sq)} de ${nf(tq)} leads qualificados) · Desqualificados ${P(dv(sd*100,tl-tq),0)} (${nf(sd)} de ${nf(tl-tq)} não qualificados)</div></div></div>
+   ${GED?`<form class="ge" id="gf"><div class="gl" id="gl">${gs.map(lin).join('')}</div>
+     <div class="ga"><button type="button" class="btn out" data-add="q">+ Grupo de qualificados</button><button type="button" class="btn out" data-add="d">+ Grupo de desqualificados</button></div>
+     <div class="ga"><input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
+     <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo. Se abrir um grupo novo, crie o campo dele com os botões acima. O total e a porcentagem são calculados sozinhos e todos que abrem o painel passam a ver o número novo.</div></form>`:''}
    </section>`;}
 
   // dia a dia
@@ -432,15 +435,19 @@ function desenha(){
     sv.addEventListener('click',ev=>{const pth=ev.target.closest('path');pth?mostra(pth,ev):some()});
     sv.addEventListener('mouseleave',some)}}
   {const ed=$('#ged');if(ed)ed.onclick=()=>{GED=!GED;desenha();$('.grp').scrollIntoView({block:'nearest'})};
-   const gf=$('#gf');if(gf){const tl=D.leads.length,vals=()=>[...gf.querySelectorAll('.gi input')].map(i=>Math.max(0,Math.round(+i.value||0)));
+   const gf=$('#gf');if(gf){const tl=D.leads.length,its=()=>[...gf.querySelectorAll('.gi')],tps=()=>its().map(l=>l.dataset.t),vals=()=>its().map(l=>Math.max(0,Math.round(+l.querySelector('input').value||0)));
     const soma=()=>{const t=vals().reduce((x,y)=>x+y,0);$('#gt').textContent=nf(t);$('#gpc').textContent=P(dv(t*100,tl),0);$('#gde').textContent=`(${nf(t)} de ${nf(tl)} leads)`};
-    const gn=(D.cfg.grupos||{}).nomes||null;const liga=()=>{gf.querySelectorAll('.gi').forEach((l,i)=>{l.querySelector('span').textContent=gn?gn[i]:'Grupo '+(i+1);l.querySelector('input').oninput=soma;const x=l.querySelector('.gx');if(x)x.onclick=()=>{if(gf.querySelectorAll('.gi').length>1){l.remove();liga();soma()}}})};
+    // renumera os rótulos e só deixa remover quando há mais de um grupo do mesmo tipo
+    const liga=()=>{const ts=tps(),rs=grotulos(ts);its().forEach((l,i)=>{l.querySelector('span').textContent=rs[i];l.querySelector('input').oninput=soma;const x=l.querySelector('.gx');x.hidden=ts.filter(t=>t===l.dataset.t).length<2;x.onclick=()=>{l.remove();liga();soma()}})};
     liga();
-    if($('#gadd'))$('#gadd').onclick=()=>{const d=document.createElement('div');d.innerHTML='<label class="gi"><span></span><input type="number" min="0" inputmode="numeric" value=""><button type="button" class="gx" title="Remover grupo">×</button></label>';$('#gl').appendChild(d.firstChild);liga();$('#gl').lastChild.querySelector('input').focus()};
+    gf.querySelectorAll('[data-add]').forEach(bt=>bt.onclick=()=>{const t=bt.dataset.add,d=document.createElement('div');
+      d.innerHTML=`<label class="gi" data-t="${t}"><span></span><input type="number" min="0" inputmode="numeric" value=""><button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo">×</button></label>`;
+      const novo=d.firstChild,mesmos=its().filter(l=>l.dataset.t===t),ult=mesmos[mesmos.length-1];
+      if(ult)ult.after(novo);else if(t==='q')$('#gl').prepend(novo);else $('#gl').appendChild(novo);liga();novo.querySelector('input').focus()});
     gf.onsubmit=async e=>{e.preventDefault();const m=$('#gm');m.textContent='Salvando…';m.className='gm';
-      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:gn?vals():vals().filter(v=>v>0)})});const j=await r.json();
+      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:vals(),tipos:tps()})});const j=await r.json();
         if(!r.ok||!j.ok){m.textContent=j.erro||'Não consegui salvar';m.className='gm b';return}
-        GR={membros:j.membros,atualizado:j.atualizado};GED=false;desenha();$('.grp').scrollIntoView({block:'nearest'})}
+        GR={membros:j.membros,tipos:j.tipos,atualizado:j.atualizado};GED=false;desenha();$('.grp').scrollIntoView({block:'nearest'})}
       catch(err){m.textContent='Sem conexão, tente de novo';m.className='gm b'}}}}
 }
 
