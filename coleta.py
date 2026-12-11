@@ -36,6 +36,13 @@ ins = meta(G + ACC + '/insights', {'access_token': T, 'level': 'ad', 'time_incre
       'fields': 'campaign_id,campaign_name,adset_name,ad_id,ad_name,spend,impressions,inline_link_clicks,actions',
       'time_range': json.dumps({'since': ini, 'until': fim}), 'filtering': filt})
 print('insights', len(ins))
+# Mesmo recorte por estado × dia, para o mapa (investimento e visitas por estado)
+try:
+    reg = meta(G + ACC + '/insights', {'access_token': T, 'level': 'account', 'breakdowns': 'region', 'time_increment': 1, 'limit': 500,
+          'fields': 'spend,impressions,inline_link_clicks,actions', 'time_range': json.dumps({'since': ini, 'until': fim}), 'filtering': filt}, tentativas=4)
+except SystemExit:
+    print('regiões indisponíveis nesta rodada'); reg = []
+print('regiões', len(reg))
 # Anúncios: chamada leve (a pesada estourava o limite 80004 da conta) + creatives pelos ids.
 # Se a Meta não liberar, reaproveita página/miniatura da versão publicada em vez de parar tudo.
 anterior = None
@@ -120,4 +127,4 @@ while True:
     antigo = res and dt.datetime.fromtimestamp(res[-1]['submittedAt'] / 1000, TZ).date().isoformat() < ini
     if not after or not res or antigo: break
 print('envios', len(subs))
-json.dump({'ins': ins, 'ads': ads, 'anterior': anterior, 'subs': subs, 'coleta': dt.datetime.now(TZ).isoformat(timespec='minutes')}, open(os.path.join(RAW, 'raw.json'), 'w'))
+json.dump({'ins': ins, 'reg': reg, 'ads': ads, 'anterior': anterior, 'subs': subs, 'coleta': dt.datetime.now(TZ).isoformat(timespec='minutes')}, open(os.path.join(RAW, 'raw.json'), 'w'))

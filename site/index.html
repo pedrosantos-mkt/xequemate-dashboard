@@ -111,11 +111,26 @@ tr.hj td{color:var(--tx2)}
 .sm{font-size:11px;color:var(--tx3)}
 .mn{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:-8px 0 14px;background:var(--bg);border-bottom:1px solid var(--line)}.mn::-webkit-scrollbar{display:none}.mn a{flex:none;font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);text-decoration:none;padding:9px 12px;border:1px solid var(--line2);border-radius:999px;white-space:nowrap}.mn a:hover{color:var(--tx)}.mn a.on{color:var(--onacc);background:var(--gold);border-color:var(--gold)}#app section{scroll-margin-top:64px}
 .cc a.im{display:block;position:relative;text-decoration:none}.cc .im .ig{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(13,13,13,.82);color:#fff;font:600 11px/1 var(--fm);letter-spacing:.02em;opacity:.92}.cc a.im:hover .ig{background:var(--acao);color:#0D0D0D;opacity:1}
-.gp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gp .v{font-size:34px}.gp .s em{color:var(--tx3);font-style:normal}.ge{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.gi{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 12px}.gi span{font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}.gi input,#gpin{min-width:0;width:100%;background:transparent;border:0;color:var(--tx);font:600 16px var(--fm);outline:0;text-align:right}.gi:focus-within,#gpin:focus{border-color:var(--gold)}.gx{flex:none;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--tx3);font-size:18px;line-height:1;cursor:pointer}.gx:hover{background:var(--line2);color:var(--tx)}.ga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#gpin{width:110px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px}.gm{font-size:13px;color:var(--tx2)}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gp .v{font-size:34px}.gp .s em{color:var(--tx3);font-style:normal}.ge{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.gi{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 12px}.gi span{font:600 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}.gi input,#gpin{min-width:0;width:100%;background:transparent;border:0;color:var(--tx);font:600 16px var(--fm);outline:0;text-align:right}.gi:focus-within,#gpin:focus{border-color:var(--gold)}.gx{flex:none;width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--tx3);font-size:18px;line-height:1;cursor:pointer}.gx:hover{background:var(--line2);color:var(--tx)}.ga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}#gpin{width:110px;text-align:left;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px}.gm{font-size:13px;color:var(--tx2)}
 .vxg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.vx .v{font-size:28px}.vx .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}.vx .gr div{font-size:12px;color:var(--tx3)}.vx .gr b{display:block;font:600 18px var(--fm);letter-spacing:-.03em;color:var(--tx);margin-top:2px}.vx .gr b.g{color:var(--good)}.vx .gr b.b{color:var(--bad)}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .pk .pb .v{font-size:24px}
 .ml.sm{font-family:var(--fm);letter-spacing:.08em}
+/* mapa */
+.mapg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.mapb{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.mapa{display:block;width:100%;height:auto;max-height:560px}
+.mapa path{fill:var(--gold);stroke:var(--bg2);stroke-width:1;cursor:pointer}
+.mapa path.sd{fill:var(--line)}
+.mapa path.pc{fill:var(--line2);stroke:var(--tx3);stroke-dasharray:3 2}
+.mapa path:hover,.mapa path.on{stroke:var(--tx);stroke-width:1.6;stroke-dasharray:none}
+.mapa text{font:500 9px var(--fm);fill:var(--tx);text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:var(--bg2);stroke-width:2.5px;stroke-linejoin:round}
+.mleg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font:500 11px var(--fm);color:var(--tx2)}
+.mleg i{flex:0 0 120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 14%,transparent),var(--gold))}
+.mleg em{font-style:normal;color:var(--tx3);margin-left:auto}
+.mtip{position:absolute;z-index:5;min-width:190px;pointer-events:none;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:12px;color:var(--tx2)}
+.mtip b{display:block;font:600 13px var(--fb);color:var(--tx);margin-bottom:6px}
+.mtip div{display:flex;justify-content:space-between;gap:14px}.mtip div span{font-family:var(--fm);color:var(--tx)}
 /* faixas */
 .fx{display:grid;gap:10px}
 .fr{display:grid;grid-template-columns:230px 1fr 190px;gap:14px;align-items:center}
@@ -153,6 +168,7 @@ tr.hj td{color:var(--tx2)}
   tr.tot td{border:0}
 }
 @media (max-width:1000px){.cg{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.mapg{grid-template-columns:1fr}}
 @media (max-width:700px){.vxg,.gp{grid-template-columns:1fr}.tk .bc{display:none}.tk .inf{gap:10px 14px;padding:12px 14px;min-width:0}.tk .inf b{font-size:13px}.hd{gap:8px}.tk .lg{padding:12px 14px}.tk .lg .vb{font-size:15px}.tk .lg .a,.tk .lg .ed{font-size:7px;letter-spacing:.16em}.faixa{font-size:10.5px}.wrap{padding:0 16px}.proj,.pk{grid-template-columns:1fr}.cg{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:1fr 1fr}.fr{grid-template-columns:1fr;gap:4px}.fr .q{text-align:left}.card{padding:16px}.ct .t2{font-size:24px}}
 .err{padding:40px;text-align:center;color:var(--tx2)}
 </style>
@@ -190,7 +206,7 @@ const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const ddmes=s=>s.slice(8,10)+'/'+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+s.slice(5,7)-1];
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const ndias=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5)+1;
-let D,M,HOJE,F={a:null,b:null},CRI='VD',GR=null,GED=false,GAPI=false;
+let D,M,HOJE,F={a:null,b:null},CRI='VD',GR=null,GED=false,GAPI=false,BR=null,MAPA='tq',MAPA_E=[];
 // tema
 try{const t=localStorage.getItem('xm-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}
 $('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('xm-tema',r.dataset.theme)}catch(e){}};
@@ -209,6 +225,7 @@ async function carrega(nc){
   // a contagem dos grupos só é editável onde existe a api/grupos (publicação na Vercel)
   try{const rg=await fetch('/api/grupos',{cache:'no-store'});if(rg.ok){const g=await rg.json();GAPI=!!g.editavel;if(g&&Array.isArray(g.membros)&&g.membros.length)GR=g}}catch(e){}
   if(!D.nomes.some(n=>/\[(VD|VID|VIDEO)\]/i.test(n)))CRI='IMG';
+  if(!BR){try{const rb=await fetch('brasil.json');if(rb.ok)BR=await rb.json()}catch(e){}}
   $('#cap').textContent=ddmm(D.cfg.inicio)+' → '+ddmm(D.cfg.fim);
   $('#st').textContent=ddmm(HOJE)+' · '+D.hora;
   $('#up').innerHTML='Atualizado '+ddmm(HOJE)+' às '+D.hora+(D.cfg.agendado?'<b>Próxima atualização '+proxima()+'</b>':'');
@@ -266,15 +283,18 @@ function desenha(){
     <div class="pb"><div class="v">${R(all.sp)}</div><div class="s">Investido até agora</div><div class="v" style="margin-top:12px">${R(pi)}</div><div class="s">Investimento projetado (meta ${R(M.investimento)})</div></div>
    </div><div class="foot">Média ${R(dv(all.sp,dcap))}/dia · Custo/lead qualificado projetado ${R(dv(pi,pq))} · captação de ${ddmm(D.cfg.inicio)} a ${ddmm(D.cfg.fim)}</div></section>`;}
 
-  // grupos de WhatsApp: contagem digitada no painel (api/grupos), % calculada sozinha
-  {const g=GR||D.cfg.grupos||{membros:[]};const tl=D.leads.length;
-   const lin=(v,i)=>`<label class="gi"><span>Grupo ${i+1}</span><input type="number" min="0" inputmode="numeric" value="${v}"><button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo ${i+1}">×</button></label>`;
+  // grupos de WhatsApp: contagem digitada no painel (api/grupos), % calculada sozinha.
+  // Com grupos.nomes no metas.json os grupos são fixos e nomeados (aqui: Qualificados e Desqualificados).
+  {const gn=(D.cfg.grupos||{}).nomes||null,g0=GR||D.cfg.grupos||{membros:[]};
+   const g={...g0,membros:gn?gn.map((_,i)=>+(g0.membros||[])[i]||0):(g0.membros||[])};
+   const rot=i=>gn?gn[i]:'Grupo '+(i+1);const tl=D.leads.length,tq=D.leads.reduce((x,l)=>x+l[5],0);
+   const lin=(v,i)=>`<label class="gi"><span>${rot(i)}</span><input type="number" min="0" inputmode="numeric" value="${v}">${gn?'':`<button type="button" class="gx" title="Remover grupo" aria-label="Remover grupo ${i+1}">×</button>`}</label>`;
    const t=g.membros.reduce((x,y)=>x+y,0);
    h+=`<section class="card grp"><div class="ct"><h2>Grupos de WhatsApp</h2><span class="r">${g.atualizado?'contagem de '+g.atualizado:'sem contagem'}</span>${GAPI?`<button class="btn out" id="ged" style="margin-left:12px">${GED?'Cancelar':'Editar contagem'}</button>`:''}</div>
-   <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${g.membros.length} grupos)</em></div></div>
-   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div></div></div>
+   <div class="gp"><div class="pb"><div class="v" id="gt">${nf(t)}</div><div class="s">Pessoas nos grupos <em>(${g.membros.length} grupos)</em></div>${gn?`<div class="s2">${gn.map((n,i)=>n+' '+nf(g.membros[i])).join(' · ')}</div>`:''}</div>
+   <div class="pb"><div class="v" id="gpc">${P(dv(t*100,tl),0)}</div><div class="s">Entrada no grupo <em id="gde">(${nf(t)} de ${nf(tl)} leads)</em></div>${gn&&gn.length===2?`<div class="s2">${gn[0]} ${P(dv(g.membros[0]*100,tq),0)} (${nf(g.membros[0])} de ${nf(tq)} leads qualificados) · ${gn[1]} ${P(dv(g.membros[1]*100,tl-tq),0)} (${nf(g.membros[1])} de ${nf(tl-tq)} não qualificados)</div>`:''}</div></div>
    ${GED?`<form class="ge" id="gf"><div class="gl" id="gl">${(g.membros.length?g.membros:[0]).map(lin).join('')}</div>
-     <div class="ga"><button type="button" class="btn out" id="gadd">+ Adicionar grupo</button><input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
+     <div class="ga">${gn?'':'<button type="button" class="btn out" id="gadd">+ Adicionar grupo</button>'}<input type="password" id="gpin" placeholder="PIN" autocomplete="off" inputmode="numeric"><button class="btn gold" type="submit">Salvar</button><span class="gm" id="gm"></span></div>
      <div class="note" style="margin:10px 0 0">Digite quantas pessoas há em cada grupo. O total e a porcentagem são calculados sozinhos e todos que abrem o painel passam a ver o número novo.</div></form>`:''}
    </section>`;}
 
@@ -341,6 +361,46 @@ function desenha(){
    for(const x of ks)h+=`<div class="fr"><div class="t">${x.k<0?'Não informado':D.faixas[x.k]}</div><div class="bb"><div class="${x.k===0?'lo':''}" style="width:${x.n/mx*100}%"></div></div><div class="q">${nf(x.n)} (${P(x.n*100/L.n,1)}) · ${R(dv(T.sp,x.n))}</div></div>`;
    h+=`</div></section>`;}
 
+  // mapa: estado do lead pelo DDD do telefone; investimento e cliques por estado vêm da Meta (região).
+  // A Meta não informa visitas à página por estado, então a conversão aqui é lead ÷ clique no link.
+  if(BR&&D.ufs){const MIN=5;
+   const lu=by(ld.filter(l=>l[7]>=0),l=>l[7]),ru=by((D.reg||[]).filter(r=>r[0]>=a&&r[0]<=b),r=>r[1]);
+   const E=D.ufs.map((u,i)=>{const l=ldsum(lu.get(i)||[]);let sp=0,cl=0;for(const r of ru.get(i)||[]){sp+=r[2];cl+=r[4]}
+     return{i,uf:u[0],nome:u[1],reg:u[2],n:l.n,q:l.q,sp,cl,tq:dv(l.q*100,l.n),cv:dv(l.n*100,cl),cpl:dv(sp,l.n),cpq:dv(sp,l.q)}});
+   const RG=['Norte','Nordeste','Centro-Oeste','Sudeste','Sul'].map(k=>{const xs=E.filter(e=>e.reg===k),sm=f=>xs.reduce((x,e)=>x+e[f],0),n=sm('n'),q=sm('q'),sp=sm('sp'),cl=sm('cl');
+     return{k,n,q,sp,cl,tq:dv(q*100,n),cv:dv(n*100,cl),cpl:dv(sp,n),cpq:dv(sp,q)}});
+   const mCv=M.connect*M.conv_pagina/100;const semUF=ld.length-E.reduce((x,e)=>x+e.n,0);
+   const MET={tq:['Tx qualificação',e=>e.tq,v=>P(v,0),'maior'],cv:['Conv. clique → lead',e=>e.cv,v=>P(v,0),'maior'],n:['Leads',e=>e.n,v=>nf(v),'mais'],cpq:['Custo/lead qualif.',e=>e.cpq,v=>R(v),'maior']};
+   const[mt,mf,mfm]=MET[MAPA];const taxa=MAPA!=='n';
+   const vale=e=>isFinite(mf(e))&&(taxa?e.n>=MIN:e.n>0);
+   const okE=E.filter(vale),lo=Math.min(...okE.map(mf)),hi=Math.max(...okE.map(mf));
+   const op=e=>!vale(e)?null:(hi>lo?.14+.86*(mf(e)-lo)/(hi-lo):1);
+   const PEQ=new Set(['DF','SE','AL','PB','RN','ES','RJ']);
+   const paths=E.map(e=>{const g=BR.uf[e.uf];if(!g)return'';const o=op(e);return `<path d="${g.d}" data-i="${e.i}" class="${o===null?(e.n?'pc':'sd'):''}"${o===null?'':` style="fill-opacity:${o.toFixed(2)}"`}/>`}).join('');
+   const labs=E.map(e=>{const g=BR.uf[e.uf];return !g||PEQ.has(e.uf)?'':`<text x="${g.c[0]}" y="${g.c[1]}">${e.uf}</text>`}).join('');
+   const top=(xs,f)=>xs.filter(x=>x.n>=MIN&&isFinite(f(x))).sort((x,y)=>f(y)-f(x))[0];
+   const br=top(RG,x=>x.tq),be=top(E,x=>x.tq),bq=[...E].sort((x,y)=>y.q-x.q)[0];
+   h+=`<section class="card"><div class="ct"><h2>Mapa do Brasil · ${mt.toLowerCase()} por estado</h2><div class="seg" style="margin-left:auto" id="mpm">${Object.entries(MET).map(([k,v])=>`<button data-m="${k}" class="${MAPA===k?'on':''}">${v[0]}</button>`).join('')}</div></div>
+   <div class="pk">
+    <div class="pb"><div class="ml sm">REGIÃO COM MAIOR TX DE QUALIFICAÇÃO</div><div class="v">${br?br.k:'—'}</div><div class="s2">${br?`${P(br.tq,0)} · ${nf(br.q)} de ${nf(br.n)} leads`:'ainda sem leads suficientes'}</div></div>
+    <div class="pb"><div class="ml sm">ESTADO COM MAIOR TX DE QUALIFICAÇÃO</div><div class="v">${be?be.nome:'—'}</div><div class="s2">${be?`${P(be.tq,0)} · ${nf(be.q)} de ${nf(be.n)} leads · mínimo de ${MIN} leads`:`nenhum estado com ${MIN} leads ou mais`}</div></div>
+    <div class="pb"><div class="ml sm">ESTADO COM MAIS LEADS QUALIFICADOS</div><div class="v">${bq&&bq.q?bq.nome:'—'}</div><div class="s2">${bq&&bq.q?`${nf(bq.q)} qualificados · ${P(dv(bq.q*100,L.q),0)} do total`:''}</div></div>
+   </div>
+   <div class="mapg"><div class="mapb"><svg class="mapa" viewBox="0 0 ${BR.vb[0]} ${BR.vb[1]}" role="img" aria-label="Mapa do Brasil por estado: ${mt}">${paths}${labs}</svg><div class="mtip" id="mtip" hidden></div>
+     <div class="mleg">${okE.length?`<span>${mfm(lo)}</span><i></i><span>${mfm(hi)}</span>`:''}<em>${taxa?`tracejado: menos de ${MIN} leads`:'cinza: sem leads'}</em></div></div>
+    <div><div class="tw"><table><thead><tr><th>Região</th><th>Leads</th><th>Qualificados</th><th>Tx qualif.</th><th>Conv. clique → lead</th><th>Investimento</th><th>Custo/lead</th><th>Custo/lead qualif.</th></tr></thead><tbody>`;
+   const lr=(k,x,c)=>`<tr class="${c||''}"><td>${k}</td><td>${nf(x.n)}</td><td>${nf(x.q)}</td><td class="${c?'':cls(x.tq,M.tx_qualif,true)}">${P(x.tq,0)}</td><td class="${c?'':cls(x.cv,mCv,true)}">${P(x.cv,0)}</td><td>${R(x.sp)}</td><td class="${c?'':cls(x.cpl,M.cpl)}">${R(x.cpl)}</td><td class="${c?'':cls(x.cpq,M.cpq)}">${R(x.cpq)}</td></tr>`;
+   for(const x of [...RG].sort((x,y)=>(isFinite(y.tq)?y.tq:-1)-(isFinite(x.tq)?x.tq:-1)))h+=lr(x.k,x);
+   {const n=RG.reduce((x,r)=>x+r.n,0),q=RG.reduce((x,r)=>x+r.q,0),sp=RG.reduce((x,r)=>x+r.sp,0),cl=RG.reduce((x,r)=>x+r.cl,0);h+=lr('Total',{n,q,sp,cl,tq:dv(q*100,n),cv:dv(n*100,cl),cpl:dv(sp,n),cpq:dv(sp,q)},'tot')}
+   h+=`</tbody></table></div><div class="note" style="margin:12px 0 0">Estado do lead pelo DDD do telefone informado no formulário · investimento e cliques por estado pela localização que a Meta informa · conv. clique → lead = leads ÷ cliques no link (a Meta não informa visitas à página por estado; meta ${P(mCv,0)} = connect × conv. página)${semUF?` · ${nf(semUF)} lead${semUF===1?'':'s'} sem estado identificado`:''}</div></div></div>
+   <div class="note" style="margin-top:18px">Por estado · ordenado por ${mt.toLowerCase()} · estados com menos de ${MIN} leads ficam no fim, em cinza</div>
+   <div class="tw"><table><thead><tr><th>Estado</th><th>Região</th><th>Leads</th><th>Qualificados</th><th>Tx qualif.</th><th>Conv. clique → lead</th><th>Investimento</th><th>Custo/lead</th><th>Custo/lead qualif.</th></tr></thead><tbody>`;
+   const ord=e=>isFinite(mf(e))?mf(e):-1;
+   for(const e of E.filter(e=>e.n>0).sort((x,y)=>(y.n>=MIN)-(x.n>=MIN)||ord(y)-ord(x)||y.n-x.n)){const pc=e.n<MIN;
+     h+=`<tr class="${pc?'hj':''}"><td>${e.nome}</td><td>${e.reg}</td><td>${nf(e.n)}</td><td>${nf(e.q)}</td><td class="${pc?'':cls(e.tq,M.tx_qualif,true)}">${P(e.tq,0)}</td><td class="${pc?'':cls(e.cv,mCv,true)}">${P(e.cv,0)}</td><td>${R(e.sp)}</td><td class="${pc?'':cls(e.cpl,M.cpl)}">${R(e.cpl)}</td><td class="${pc?'':cls(e.cpq,M.cpq)}">${R(e.cpq)}</td></tr>`}
+   h+=`</tbody></table></div></section>`;
+   MAPA_E=E;}
+
   // criativos
   {const cm=by(md,r=>r[2]),cl=by(ld,l=>l[2]);
    const fmtN=n=>/\[(VD|VID|VIDEO)\]/i.test(n)?'VD':/\[(IMG|EST|ESTATICO)\]/i.test(n)?'IMG':'';
@@ -359,21 +419,31 @@ function desenha(){
   $('#app').innerHTML=h;menu();
   document.querySelectorAll('.tw table').forEach(t=>{const hs=t.querySelectorAll('thead tr:last-child th');const L=[...hs].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=L[i]||''))});
   document.querySelectorAll('#cri button').forEach(x=>x.onclick=()=>{CRI=x.dataset.c;desenha()});
+  document.querySelectorAll('#mpm button').forEach(x=>x.onclick=()=>{MAPA=x.dataset.m;desenha()});
+  {const sv=$('.mapa'),tip=$('#mtip');if(sv&&tip){const cx=sv.parentNode;
+    const mostra=(pth,ev)=>{const e=MAPA_E[+pth.dataset.i];if(!e)return;sv.querySelectorAll('path.on').forEach(x=>x.classList.remove('on'));pth.classList.add('on');
+      tip.innerHTML=`<b>${e.nome} · ${e.reg}</b><div>Leads<span>${nf(e.n)}</span></div><div>Qualificados<span>${nf(e.q)}</span></div><div>Tx qualificação<span>${P(e.tq,0)}</span></div><div>Conv. clique → lead<span>${P(e.cv,0)}</span></div><div>Investimento<span>${R(e.sp)}</span></div><div>Custo/lead qualif.<span>${R(e.cpq)}</span></div>`;
+      tip.hidden=false;const b=cx.getBoundingClientRect();let x=ev.clientX-b.left+14,y=ev.clientY-b.top+14;
+      x=Math.max(6,Math.min(x,b.width-tip.offsetWidth-6));y=Math.max(6,Math.min(y,b.height-tip.offsetHeight-6));tip.style.left=x+'px';tip.style.top=y+'px'};
+    const some=()=>{tip.hidden=true;sv.querySelectorAll('path.on').forEach(x=>x.classList.remove('on'))};
+    sv.addEventListener('mousemove',ev=>{const pth=ev.target.closest('path');pth?mostra(pth,ev):some()});
+    sv.addEventListener('click',ev=>{const pth=ev.target.closest('path');pth?mostra(pth,ev):some()});
+    sv.addEventListener('mouseleave',some)}}
   {const ed=$('#ged');if(ed)ed.onclick=()=>{GED=!GED;desenha();$('.grp').scrollIntoView({block:'nearest'})};
    const gf=$('#gf');if(gf){const tl=D.leads.length,vals=()=>[...gf.querySelectorAll('.gi input')].map(i=>Math.max(0,Math.round(+i.value||0)));
     const soma=()=>{const t=vals().reduce((x,y)=>x+y,0);$('#gt').textContent=nf(t);$('#gpc').textContent=P(dv(t*100,tl),0);$('#gde').textContent=`(${nf(t)} de ${nf(tl)} leads)`};
-    const liga=()=>{gf.querySelectorAll('.gi').forEach((l,i)=>{l.querySelector('span').textContent='Grupo '+(i+1);l.querySelector('input').oninput=soma;l.querySelector('.gx').onclick=()=>{if(gf.querySelectorAll('.gi').length>1){l.remove();liga();soma()}}})};
+    const gn=(D.cfg.grupos||{}).nomes||null;const liga=()=>{gf.querySelectorAll('.gi').forEach((l,i)=>{l.querySelector('span').textContent=gn?gn[i]:'Grupo '+(i+1);l.querySelector('input').oninput=soma;const x=l.querySelector('.gx');if(x)x.onclick=()=>{if(gf.querySelectorAll('.gi').length>1){l.remove();liga();soma()}}})};
     liga();
-    $('#gadd').onclick=()=>{const d=document.createElement('div');d.innerHTML='<label class="gi"><span></span><input type="number" min="0" inputmode="numeric" value=""><button type="button" class="gx" title="Remover grupo">×</button></label>';$('#gl').appendChild(d.firstChild);liga();$('#gl').lastChild.querySelector('input').focus()};
+    if($('#gadd'))$('#gadd').onclick=()=>{const d=document.createElement('div');d.innerHTML='<label class="gi"><span></span><input type="number" min="0" inputmode="numeric" value=""><button type="button" class="gx" title="Remover grupo">×</button></label>';$('#gl').appendChild(d.firstChild);liga();$('#gl').lastChild.querySelector('input').focus()};
     gf.onsubmit=async e=>{e.preventDefault();const m=$('#gm');m.textContent='Salvando…';m.className='gm';
-      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:vals().filter(v=>v>0)})});const j=await r.json();
+      try{const r=await fetch('/api/grupos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:$('#gpin').value,membros:gn?vals():vals().filter(v=>v>0)})});const j=await r.json();
         if(!r.ok||!j.ok){m.textContent=j.erro||'Não consegui salvar';m.className='gm b';return}
         GR={membros:j.membros,atualizado:j.atualizado};GED=false;desenha();$('.grp').scrollIntoView({block:'nearest'})}
       catch(err){m.textContent='Sem conexão, tente de novo';m.className='gm b'}}}}
 }
 
 // menu de seções: um botão por bloco, rola até ele e marca o bloco visível
-const NOMES=[['Grupos','Grupos'],['Projeção','Projeção'],['Funil dia a dia','Dia a dia'],['Campanhas','Campanhas'],['Público quente','Quente × Frio'],['Vídeo × Estático','Vídeo × Estático'],['Páginas','Páginas'],['Faixa','Faturamento'],['Criativos','Criativos']];
+const NOMES=[['Grupos','Grupos'],['Projeção','Projeção'],['Funil dia a dia','Dia a dia'],['Campanhas','Campanhas'],['Público quente','Quente × Frio'],['Vídeo × Estático','Vídeo × Estático'],['Páginas','Páginas'],['Faixa','Faturamento'],['Mapa','Mapa'],['Criativos','Criativos']];
 let OBS;
 function menu(){const secs=[...document.querySelectorAll('#app section')];let html='';
   secs.forEach((sec,i)=>{const t=(sec.querySelector('h2')||{}).textContent||'';const n=i===0?'Funil':((NOMES.find(([k])=>t.startsWith(k))||[0,t.split('·')[0].trim()])[1]);

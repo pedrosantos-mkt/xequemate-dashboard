@@ -52,6 +52,36 @@ for r in R['ins']:
     md.append([r['date_start'], ci(r['campaign_id'], r['campaign_name']), ni(r['ad_name']), pi(ad_pag.get(r['ad_id'], '—')), ji(r['adset_name']),
                round(float(r['spend']), 2), int(r['impressions']), int(r.get('inline_link_clicks', 0)), int(act(r, 'landing_page_view')), int(act(r, 'lead') + act(r, 'offsite_conversion.fb_pixel_lead'))])
 
+# Estados: sigla, nome, região. O estado do lead vem do DDD do telefone; o da mídia, da região informada pela Meta.
+import unicodedata
+UFS = [['AC','Acre','Norte'],['AL','Alagoas','Nordeste'],['AP','Amapá','Norte'],['AM','Amazonas','Norte'],['BA','Bahia','Nordeste'],['CE','Ceará','Nordeste'],
+       ['DF','Distrito Federal','Centro-Oeste'],['ES','Espírito Santo','Sudeste'],['GO','Goiás','Centro-Oeste'],['MA','Maranhão','Nordeste'],['MT','Mato Grosso','Centro-Oeste'],
+       ['MS','Mato Grosso do Sul','Centro-Oeste'],['MG','Minas Gerais','Sudeste'],['PA','Pará','Norte'],['PB','Paraíba','Nordeste'],['PR','Paraná','Sul'],['PE','Pernambuco','Nordeste'],
+       ['PI','Piauí','Nordeste'],['RJ','Rio de Janeiro','Sudeste'],['RN','Rio Grande do Norte','Nordeste'],['RS','Rio Grande do Sul','Sul'],['RO','Rondônia','Norte'],['RR','Roraima','Norte'],
+       ['SC','Santa Catarina','Sul'],['SP','São Paulo','Sudeste'],['SE','Sergipe','Nordeste'],['TO','Tocantins','Norte']]
+UFI = {u[0]: i for i, u in enumerate(UFS)}
+DDD = {'SP': '11 12 13 14 15 16 17 18 19', 'RJ': '21 22 24', 'ES': '27 28', 'MG': '31 32 33 34 35 37 38', 'PR': '41 42 43 44 45 46', 'SC': '47 48 49', 'RS': '51 53 54 55',
+       'DF': '61', 'GO': '62 64', 'TO': '63', 'MT': '65 66', 'MS': '67', 'AC': '68', 'RO': '69', 'BA': '71 73 74 75 77', 'SE': '79', 'PE': '81 87', 'AL': '82', 'PB': '83',
+       'RN': '84', 'CE': '85 88', 'PI': '86 89', 'PA': '91 93 94', 'AM': '92 97', 'RR': '95', 'AP': '96', 'MA': '98 99'}
+DDD_UF = {d: uf for uf, ds in DDD.items() for d in ds.split()}
+def uf_tel(tel):
+    d = re.sub(r'\D', '', tel or '')
+    if len(d) >= 12 and d.startswith('55'): d = d[2:]
+    d = d.lstrip('0')
+    return UFI.get(DDD_UF.get(d[:2]), -1) if len(d) in (10, 11) else -1
+sem_acento = lambda t: unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()
+NOME_UF = {sem_acento(u[1]): i for i, u in enumerate(UFS)}; NOME_UF['federal district'] = UFI['DF']
+def uf_meta(nome):
+    n = sem_acento(nome or '').replace('(state)', '').replace('state of', '').strip()
+    return NOME_UF.get(n, -1)
+regd = {}
+for r in R.get('reg', []):
+    u = uf_meta(r.get('region'))
+    if u < 0: continue
+    x = regd.setdefault((r['date_start'], u), [0, 0, 0, 0])
+    x[0] += float(r['spend']); x[1] += int(r['impressions']); x[2] += int(r.get('inline_link_clicks', 0)); x[3] += int(act(r, 'landing_page_view'))
+reg = [[d, u, round(x[0], 2), x[1], x[2], x[3]] for (d, u), x in sorted(regd.items())]
+
 FAIXAS = ['Menor que 100 mil por mês', '100 mil a 200 mil por mês', '200 mil a 499 mil por mês', '500 mil a 999 mil por mês',
           '1 milhão a 3 milhões por mês', '3 milhões a 6 milhões por mês', 'Maior que 6 milhões por mês']
 v = lambda s, k: next((x['value'] for x in s['values'] if x['name'] == k), '')
@@ -70,12 +100,12 @@ for s in sorted(R['subs'], key=lambda s: s['submittedAt']):
     term = v(s, 'utm_term').strip()
     fx = v(s, 'annualrevenue')
     leads.append([t.date().isoformat(), c, ni(term) if term else -1, pi(pagina(s.get('pageUrl'))), FAIXAS.index(fx) if fx in FAIXAS else -1,
-                  0 if fx == FAIXAS[0] or fx not in FAIXAS else 1, 1 if src.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')) else 0])
+                  0 if fx == FAIXAS[0] or fx not in FAIXAS else 1, 1 if src.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')) else 0, uf_tel(v(s, 'phone'))])
 
 agora = dt.datetime.fromisoformat(R['coleta'])
 out = {'cfg': CFG, 'coleta': R['coleta'], 'hora': agora.strftime('%Hh%M'),
        'frac': round((agora.hour * 60 + agora.minute) / 1440, 3),
-       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios}
+       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
 os.makedirs(os.path.join(AQUI, 'site'), exist_ok=True)
 json.dump(out, open(os.path.join(AQUI, 'site', 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 sp = sum(r[5] for r in md); print('gasto', round(sp), 'leads', len(leads), 'qualif', sum(l[5] for l in leads), 'sem camp', sum(l[1] < 0 for l in leads), 'lpv', sum(r[8] for r in md))
@@ -83,3 +113,4 @@ import collections
 print(collections.Counter((camps[r[1]]['lp'], paginas[r[3]]) for r in md))
 print(collections.Counter((camps[l[1]]['lp'] if l[1] >= 0 else '-', paginas[l[3]]) for l in leads))
 print(sorted({r[0] for r in md}))
+print('estados com lead', len({l[7] for l in leads if l[7] >= 0}), 'sem estado', sum(l[7] < 0 for l in leads), 'linhas por estado', len(reg), 'gasto por estado', round(sum(r[2] for r in reg)))
