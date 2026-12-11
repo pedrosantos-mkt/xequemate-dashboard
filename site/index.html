@@ -149,7 +149,7 @@ tr.hj td{color:var(--tx2)}
 .cc .ml{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}
 .cc .gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:11px;color:var(--tx3)}
 .cc .gr b{display:block;font:600 12px var(--fm);color:var(--tx)}
-.sub-h{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}
+.sub-h{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}.sub-h.n{color:var(--tx3)}
 
 @media (max-width:1120px){
   .funnel{flex-direction:column}
@@ -417,16 +417,17 @@ function desenha(){
   {const cm=by(md,r=>r[2]),cl=by(ld,l=>l[2]);
    const fmtN=n=>/\[(VD|VID|VIDEO)\]/i.test(n)?'VD':/\[(IMG|EST|ESTATICO)\]/i.test(n)?'IMG':'';
    const all=D.nomes.map((n,i)=>{const t=agg(cm.get(i)||[]),l=ldsum(cl.get(i)||[]);const anuncios=new Set((cm.get(i)||[]).map(r=>r[1])).size;return{n,t,l,anuncios,cpq:dv(t.sp,l.q),ctr:dv(t.cl*100,t.im)}}).filter(x=>x.t.sp>0);
-   const doF=all.filter(x=>fmtN(x.n)===CRI&&((D.cre[x.n]||{}).ativos||0)>0);const ok=doF.filter(x=>x.l.q>0);const semc=doF.length-ok.length;
-   ok.sort((x,y)=>x.cpq-y.cpq);
-   const half=Math.min(10,Math.ceil(ok.length/2)),best=ok.slice(0,half),worst=ok.slice(half).reverse().slice(0,10);
-   const card=(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const main=[R(x.cpq,2),'Custo/lead qualificado',cls(x.cpq,M.cpq)];
-     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">#${i+1}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div><div>CTR<b>${P(x.ctr)}</b></div><div>Custo/lead<b>${R(dv(x.t.sp,x.l.n),2)}</b></div><div style="grid-column:span 2">Investimento · ${x.anuncios} campanha${x.anuncios===1?'':'s'}<b>${R(x.t.sp,2)}</b></div></div></div></div>`};
+   const doF=all.filter(x=>fmtN(x.n)===CRI&&((D.cre[x.n]||{}).ativos||0)>0);const MINSP=M.cpq||0,fin=x=>isFinite(x.cpq)?x.cpq:1e12;
+   const ava=doF.filter(x=>x.t.sp>=MINSP),dentro=x=>x.l.q>0&&(!M.cpq||x.cpq<=M.cpq);
+   const best=ava.filter(dentro).sort((x,y)=>fin(x)-fin(y)||y.t.sp-x.t.sp).slice(0,10),worst=ava.filter(x=>!dentro(x)).sort((x,y)=>fin(y)-fin(x)||y.t.sp-x.t.sp).slice(0,10),teste=doF.filter(x=>x.t.sp<MINSP).sort((x,y)=>y.t.sp-x.t.sp);
+   const card=modo=>(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const main=x.l.q>0?[R(x.cpq,2),'Custo/lead qualificado',modo==='t'?'':cls(x.cpq,M.cpq)]:['—','Sem lead qualificado',modo==='t'?'':'b'];
+     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">${modo==='t'?'Em teste':'#'+(i+1)}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div><div>CTR<b>${P(x.ctr)}</b></div><div>Custo/lead<b>${R(dv(x.t.sp,x.l.n),2)}</b></div><div style="grid-column:span 2">Investimento · ${x.anuncios} campanha${x.anuncios===1?'':'s'}<b>${R(x.t.sp,2)}</b></div></div></div></div>`};
    h+=`<section class="card"><div class="ct"><h2>Criativos · ${CRI==='VD'?'vídeos':'estáticos'} por custo/lead qualificado</h2><div class="seg" style="margin-left:auto" id="cri"><button data-c="VD" class="${CRI==='VD'?'on':''}">Vídeo</button><button data-c="IMG" class="${CRI==='IMG'?'on':''}">Estático</button></div></div>
    <div class="note">Mesmo criativo somado nas ${D.camps.length} campanhas · lead ligado ao criativo pelo utm_term do formulário · só anúncios ativos agora (${doF.length} ${CRI==='VD'?'vídeos':'estáticos'} ativos com investimento no período) · clique na imagem para abrir o anúncio</div>
-   <div class="sub-h g">Melhores criativos</div><div class="cg">${best.map(card).join('')}</div>
-   ${worst.length?`<div class="sub-h b">Piores criativos</div><div class="cg">${worst.map(card).join('')}</div>`:''}
-   <div class="foot">Sem custo calculável (sem lead qualificado no período) · ${semc} criativo${semc===1?'':'s'}</div></section>`;}
+   <div class="note">Só entra no ranking o criativo que já investiu ${R(MINSP)} no período (a meta de custo por lead qualificado) · abaixo disso fica em teste, sem posição</div>
+   <div class="sub-h g">Melhores criativos · dentro da meta de ${R(M.cpq)}</div>${best.length?`<div class="cg">${best.map(card('r')).join('')}</div>`:`<div class="foot">Nenhum criativo avaliado dentro da meta no período</div>`}
+   <div class="sub-h b">Piores criativos · acima da meta ou sem lead qualificado</div>${worst.length?`<div class="cg">${worst.map(card('r')).join('')}</div>`:`<div class="foot">Nenhum criativo avaliado acima da meta no período</div>`}
+   ${teste.length?`<div class="sub-h n">Em teste · investiram menos de ${R(MINSP)} no período</div><div class="cg">${teste.map(card('t')).join('')}</div>`:''}</section>`;}
 
   $('#app').innerHTML=h;menu();
   document.querySelectorAll('.tw table').forEach(t=>{const hs=t.querySelectorAll('thead tr:last-child th');const L=[...hs].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=L[i]||''))});
