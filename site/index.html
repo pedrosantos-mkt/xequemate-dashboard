@@ -199,7 +199,7 @@ tr.hj td{color:var(--tx2)}
 <script>
 const $=s=>document.querySelector(s);
 const nf=(n,d=0)=>isFinite(n)?n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const R=(n,d=0)=>isFinite(n)&&n!==null?'R$ '+nf(n,d):'—';
+const R=n=>isFinite(n)&&n!==null?'R$ '+nf(n):'—';
 const P=(n,d=2)=>isFinite(n)?nf(n,d)+'%':'—';
 const dv=(a,b)=>b?a/b:NaN;
 const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
@@ -261,9 +261,9 @@ function desenha(){
   <div class="funnel">
    <div class="st"><div class="l">CPM</div><div class="v ${cls(cpm,M.cpm,false)}">${R(cpm)}</div><span class="pill"><i>META</i>${R(M.cpm)}</span><div class="s" style="margin-top:6px">${nf(T.im)} impressões</div></div>
    ${rt('CTR',ctr,M.ctr,true,v=>P(v))}
-   ${st('Cliques no link',nf(T.cl),`<div class="s">CPC ${R(dv(T.sp,T.cl),2)}</div>`)}
+   ${st('Cliques no link',nf(T.cl),`<div class="s">CPC ${R(dv(T.sp,T.cl))}</div>`)}
    ${rt('Connect',con,M.connect,true,v=>P(v))}
-   ${st('Visitas LP',nf(T.lpv),`<div class="s">Custo/visita ${R(dv(T.sp,T.lpv),2)}</div>`)}
+   ${st('Visitas LP',nf(T.lpv),`<div class="s">Custo/visita ${R(dv(T.sp,T.lpv))}</div>`)}
    ${rt('Conv. página',cv,M.conv_pagina,true,v=>P(v))}
    ${st('Leads',nf(L.n),`<span class="pill"><i>META</i>${nf(mLeads)}</span>`)}
    ${rt('Tx qualificação',tq,M.tx_qualif,true,v=>P(v))}
@@ -322,15 +322,15 @@ function desenha(){
   {const cm=by(md,r=>r[1]),cl=by(ld,l=>l[1]);const sem=ldsum(cl.get(-1)||[]);
    const rows=D.camps.map((c,i)=>({c,t:agg(cm.get(i)||[]),l:ldsum(cl.get(i)||[])})).filter(x=>x.t.sp>0||x.l.n>0).sort((x,y)=>y.t.sp-x.t.sp);
    h+=`<section class="card"><div class="ct"><h2>Campanhas ${D.cfg.filtro_campanha}</h2></div><div class="note">Tráfego direto da Meta · leads pelo formulário do HubSpot (utm_campaign) · ${nf(sem.n)} lead${sem.n===1?'':'s'} sem campanha identificada · clique no nome para ver completo</div><div class="tw"><table><thead><tr><th>Campanha</th><th>Investimento</th><th>Impressões</th><th>CPM</th><th>Cliques</th><th>CPC</th><th>Visitantes LP</th><th>Leads</th><th>Custo/lead</th><th>Leads qualif.</th><th>Custo/lead qualif.</th></tr></thead><tbody>`;
-   for(const x of rows){const t=x.t,l=x.l;h+=`<tr><td class="cn" title="${x.c.nome}">${x.c.nome}</td><td>${R(t.sp)}</td><td>${nf(t.im)}</td><td>${R(dv(t.sp*1000,t.im))}</td><td>${nf(t.cl)}</td><td>${R(dv(t.sp,t.cl),2)}</td><td>${nf(t.lpv)}</td><td>${nf(l.n)}</td><td class="${cls(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</td><td>${nf(l.q)}</td><td class="${cls(dv(t.sp,l.q),M.cpq)}">${R(dv(t.sp,l.q))}</td></tr>`}
+   for(const x of rows){const t=x.t,l=x.l;h+=`<tr><td class="cn" title="${x.c.nome}">${x.c.nome}</td><td>${R(t.sp)}</td><td>${nf(t.im)}</td><td>${R(dv(t.sp*1000,t.im))}</td><td>${nf(t.cl)}</td><td>${R(dv(t.sp,t.cl))}</td><td>${nf(t.lpv)}</td><td>${nf(l.n)}</td><td class="${cls(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</td><td>${nf(l.q)}</td><td class="${cls(dv(t.sp,l.q),M.cpq)}">${R(dv(t.sp,l.q))}</td></tr>`}
    if(sem.n)h+=`<tr><td style="color:var(--tx3)">Sem campanha identificada</td><td></td><td></td><td></td><td></td><td></td><td></td><td>${nf(sem.n)}</td><td></td><td>${nf(sem.q)}</td><td></td></tr>`;
-   h+=`<tr class="tot"><td>Total</td><td>${R(T.sp)}</td><td>${nf(T.im)}</td><td>${R(cpm)}</td><td>${nf(T.cl)}</td><td>${R(dv(T.sp,T.cl),2)}</td><td>${nf(T.lpv)}</td><td>${nf(L.n)}</td><td>${R(cpl)}</td><td>${nf(L.q)}</td><td>${R(cpq)}</td></tr></tbody></table></div></section>`;}
+   h+=`<tr class="tot"><td>Total</td><td>${R(T.sp)}</td><td>${nf(T.im)}</td><td>${R(cpm)}</td><td>${nf(T.cl)}</td><td>${R(dv(T.sp,T.cl))}</td><td>${nf(T.lpv)}</td><td>${nf(L.n)}</td><td>${R(cpl)}</td><td>${nf(L.q)}</td><td>${R(cpq)}</td></tr></tbody></table></div></section>`;}
 
   // quente x frio
   {const tm=by(md,r=>D.camps[r[1]].temp),tl=by(ld,l=>l[1]<0?'Sem tag':D.camps[l[1]].temp);
    const ks=['Quente','Frio','Sem tag'].filter(k=>tm.has(k)||tl.has(k));
    h+=`<section class="card"><div class="ct"><h2>Público quente × frio</h2></div><div class="tw"><table><thead><tr class="grp"><th></th><th colspan="5">Captação</th><th colspan="3">Mídia</th><th colspan="3">Tráfego</th></tr><tr><th>Público</th><th>Investimento</th><th>Leads</th><th>Custo/lead</th><th>Leads qualificados</th><th>Custo/lead qualif.</th><th>CPM</th><th>CTR</th><th>Connect</th><th>Impressões</th><th>Cliques</th><th>CPC</th></tr></thead><tbody>`;
-   const row=(k,t,l,tot)=>`<tr class="${tot?'tot':''}"><td>${k}</td><td>${t.sp?R(t.sp):''}</td><td>${nf(l.n)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.n),M.cpl)}">${t.sp?R(dv(t.sp,l.n)):'—'}</td><td>${nf(l.q)} <span class="sm">(${P(dv(l.q*100,L.q),1)})</span></td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.q),M.cpq)}">${t.sp?R(dv(t.sp,l.q)):'—'}</td><td>${t.im?R(dv(t.sp*1000,t.im)):''}</td><td>${t.im?P(dv(t.cl*100,t.im)):''}</td><td>${t.cl?P(dv(t.lpv*100,t.cl)):''}</td><td>${t.im?nf(t.im):''}</td><td>${t.cl?nf(t.cl):''}</td><td>${t.cl?R(dv(t.sp,t.cl),2):''}</td></tr>`;
+   const row=(k,t,l,tot)=>`<tr class="${tot?'tot':''}"><td>${k}</td><td>${t.sp?R(t.sp):''}</td><td>${nf(l.n)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.n),M.cpl)}">${t.sp?R(dv(t.sp,l.n)):'—'}</td><td>${nf(l.q)} <span class="sm">(${P(dv(l.q*100,L.q),1)})</span></td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.q),M.cpq)}">${t.sp?R(dv(t.sp,l.q)):'—'}</td><td>${t.im?R(dv(t.sp*1000,t.im)):''}</td><td>${t.im?P(dv(t.cl*100,t.im)):''}</td><td>${t.cl?P(dv(t.lpv*100,t.cl)):''}</td><td>${t.im?nf(t.im):''}</td><td>${t.cl?nf(t.cl):''}</td><td>${t.cl?R(dv(t.sp,t.cl)):''}</td></tr>`;
    for(const k of ks)h+=row(k,agg(tm.get(k)||[]),ldsum(tl.get(k)||[]));
    h+=row('Total',T,L,1)+`</tbody></table></div></section>`;}
 
@@ -341,12 +341,12 @@ function desenha(){
    const nc=k=>new Set((fm.get(k)||[]).filter(r=>r[5]>0).map(r=>r[2])).size;
    const box=k=>{const t=agg(fm.get(k)||[]),l=ldsum(fl.get(k)||[]),cq=dv(t.sp,l.q),tx=dv(l.q*100,l.n);
      return `<div class="pb vx"><div class="ml sm">${k==='Vídeo'?'VÍDEOS':'ESTÁTICOS'} · ${nc(k)} criativos</div><div class="v">${R(t.sp)}</div><div class="s2">${P(dv(t.sp*100,T.sp),0)} do investimento</div>
-      <div class="gr"><div>Custo por lead<b class="${cls(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n),2)}</b></div><div>Custo por MQL<b class="${cls(cq,M.cpq)}">${R(cq,2)}</b></div><div>Taxa de qualificação<b class="${cls(tx,M.tx_qualif,true)}">${P(tx,1)}</b></div><div>Leads · MQL<b>${nf(l.n)} · ${nf(l.q)}</b></div></div></div>`};
+      <div class="gr"><div>Custo por lead<b class="${cls(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</b></div><div>Custo por MQL<b class="${cls(cq,M.cpq)}">${R(cq)}</b></div><div>Taxa de qualificação<b class="${cls(tx,M.tx_qualif,true)}">${P(tx,1)}</b></div><div>Leads · MQL<b>${nf(l.n)} · ${nf(l.q)}</b></div></div></div>`};
    h+=`<section class="card"><div class="ct"><h2>Vídeo × Estático</h2><span class="r">MQL = lead qualificado (faturamento a partir de 100 mil/mês)</span></div>
    <div class="vxg">${['Vídeo','Estático'].filter(k=>ks.includes(k)).map(box).join('')}</div>
    <div class="note">Formato pelo nome do criativo ([VD] ou [IMG]) · lead ligado ao criativo pelo utm_term · metas: custo/lead ${R(M.cpl)}, custo/MQL ${R(M.cpq)}, qualificação ${P(M.tx_qualif,0)}</div>
    <div class="tw"><table><thead><tr><th>Formato</th><th>Investimento</th><th>% do invest.</th><th>Leads</th><th>Custo/lead</th><th>MQL</th><th>Custo/MQL</th><th>Tx qualif.</th><th>CTR</th><th>Conv. página</th></tr></thead><tbody>`;
-   const row=(k,t,l,tot)=>`<tr class="${tot?'tot':''}"><td>${k}</td><td>${t.sp?R(t.sp):'—'}</td><td>${t.sp?P(dv(t.sp*100,T.sp),0):'—'}</td><td>${nf(l.n)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.n),M.cpl)}">${t.sp?R(dv(t.sp,l.n),2):'—'}</td><td>${nf(l.q)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.q),M.cpq)}">${t.sp?R(dv(t.sp,l.q),2):'—'}</td><td class="${tot?'':cls(dv(l.q*100,l.n),M.tx_qualif,true)}">${P(dv(l.q*100,l.n),1)}</td><td>${t.im?P(dv(t.cl*100,t.im)):'—'}</td><td>${t.lpv?P(dv(l.n*100,t.lpv),1):'—'}</td></tr>`;
+   const row=(k,t,l,tot)=>`<tr class="${tot?'tot':''}"><td>${k}</td><td>${t.sp?R(t.sp):'—'}</td><td>${t.sp?P(dv(t.sp*100,T.sp),0):'—'}</td><td>${nf(l.n)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.n),M.cpl)}">${t.sp?R(dv(t.sp,l.n)):'—'}</td><td>${nf(l.q)}</td><td class="${tot||!t.sp?'':cls(dv(t.sp,l.q),M.cpq)}">${t.sp?R(dv(t.sp,l.q)):'—'}</td><td class="${tot?'':cls(dv(l.q*100,l.n),M.tx_qualif,true)}">${P(dv(l.q*100,l.n),1)}</td><td>${t.im?P(dv(t.cl*100,t.im)):'—'}</td><td>${t.lpv?P(dv(l.n*100,t.lpv),1):'—'}</td></tr>`;
    for(const k of ks)h+=row(k,agg(fm.get(k)||[]),ldsum(fl.get(k)||[]));
    h+=row('Total',T,L,1)+`</tbody></table></div>`;
    // mesmo corte por público, para não confundir formato com mix de quente/frio
@@ -423,10 +423,10 @@ function desenha(){
      ctr:{t:'CTR',ok:x=>x.t.im>=MINIM,ord:(x,y)=>y.ctr-x.ctr||y.t.sp-x.t.sp,hb:'maior CTR',hw:'menor CTR',nota:`Entra no ranking o criativo com pelo menos ${nf(MINIM)} impressões no período · meta de CTR ${P(M.ctr)} · abaixo disso fica em teste, sem posição`,tst:`menos de ${nf(MINIM)} impressões no período`},
      inv:{t:'investimento',ok:()=>true,ord:(x,y)=>y.t.sp-x.t.sp,hb:'maior investimento',hw:'menor investimento',nota:'Todos os criativos ativos com investimento no período entram no ranking',tst:''}},mc=MC[CRM]||MC.cpq;
    const rk=doF.filter(mc.ok).sort(mc.ord),nb=Math.min(5,Math.ceil(rk.length/2)),best=rk.slice(0,nb),worst=rk.slice(nb).reverse().slice(0,5),teste=doF.filter(x=>!mc.ok(x)).sort((x,y)=>y.t.sp-x.t.sp);
-   const card=modo=>(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const nc=`${x.anuncios} campanha${x.anuncios===1?'':'s'}`,cq=x.l.q>0?R(x.cpq,2):'—';
-     const main=CRM==='ctr'?[P(x.ctr),'CTR',modo==='t'?'':cls(x.ctr,M.ctr,true)]:CRM==='inv'?[R(x.t.sp,2),'Investimento · '+nc,'']:x.l.q>0?[R(x.cpq,2),'Custo/lead qualificado',modo==='t'?'':cls(x.cpq,M.cpq)]:['—','Sem lead qualificado',modo==='t'?'':'b'];
-     const g3=CRM==='ctr'?`<div>Custo/lead qualif.<b>${cq}</b></div>`:`<div>CTR<b>${P(x.ctr)}</b></div>`,g5=CRM==='inv'?`<div style="grid-column:span 2">Custo/lead qualificado<b>${cq}</b></div>`:`<div style="grid-column:span 2">Investimento · ${nc}<b>${R(x.t.sp,2)}</b></div>`;
-     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">${modo==='t'?'Em teste':'#'+(i+1)}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div>${g3}<div>Custo/lead<b>${R(dv(x.t.sp,x.l.n),2)}</b></div>${g5}</div></div></div>`};
+   const card=modo=>(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const nc=`${x.anuncios} campanha${x.anuncios===1?'':'s'}`,cq=x.l.q>0?R(x.cpq):'—';
+     const main=CRM==='ctr'?[P(x.ctr),'CTR',modo==='t'?'':cls(x.ctr,M.ctr,true)]:CRM==='inv'?[R(x.t.sp),'Investimento · '+nc,'']:x.l.q>0?[R(x.cpq),'Custo/lead qualificado',modo==='t'?'':cls(x.cpq,M.cpq)]:['—','Sem lead qualificado',modo==='t'?'':'b'];
+     const g3=CRM==='ctr'?`<div>Custo/lead qualif.<b>${cq}</b></div>`:`<div>CTR<b>${P(x.ctr)}</b></div>`,g5=CRM==='inv'?`<div style="grid-column:span 2">Custo/lead qualificado<b>${cq}</b></div>`:`<div style="grid-column:span 2">Investimento · ${nc}<b>${R(x.t.sp)}</b></div>`;
+     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">${modo==='t'?'Em teste':'#'+(i+1)}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div>${g3}<div>Custo/lead<b>${R(dv(x.t.sp,x.l.n))}</b></div>${g5}</div></div></div>`};
    const bt=(id,at,ops)=>`<div class="seg" id="${id}">${ops.map(([k,v])=>`<button data-c="${k}" class="${at===k?'on':''}">${v}</button>`).join('')}</div>`;
    h+=`<section class="card"><div class="ct"><h2>Criativos · top 5 ${fmtT} por ${mc.t}</h2><div class="crf">${bt('crm',CRM,[['inv','Investimento'],['ctr','CTR'],['cpq','Custo/lead qualif.']])}${bt('cri',CRI,[['T','Todos'],['VD','Vídeo'],['IMG','Estático']])}</div></div>
    <div class="note">Mesmo criativo somado nas ${D.camps.length} campanhas · lead ligado ao criativo pelo utm_term do formulário · só anúncios ativos agora (${doF.length} ${fmtT} ativos com investimento no período) · clique na imagem para abrir o anúncio</div>
