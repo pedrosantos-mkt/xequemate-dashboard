@@ -149,6 +149,24 @@ tr.hj td{color:var(--tx2)}
 .cc .ml{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}
 .cc .gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:11px;color:var(--tx3)}
 .cc .gr b{display:block;font:600 12px var(--fm);color:var(--tx)}
+/* páginas */
+.pb .pt{font:600 14px var(--fb);color:var(--tx);margin-top:6px}.pb .pt+.s2{margin-top:3px}
+.pgs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pgc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pgc .im{display:block;aspect-ratio:600/1060;background:var(--card2) top center/cover no-repeat;position:relative;text-decoration:none}
+.pgc .im.vz{aspect-ratio:auto;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:44px 18px 22px;border-bottom:1px solid var(--line)}
+.pgc .im.vz em{font:normal 12px/1.5 var(--fb);color:var(--tx3)}
+.pgc .tg{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.74);color:#fff;font:600 10px var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.pgc .rk{position:absolute;top:10px;right:10px;background:var(--gold);color:#0D0D0D;font:700 11px var(--fm);padding:3px 8px;border-radius:6px}
+.pgc .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px}
+.pgc .nm{display:block;font:600 13px/1.35 var(--fb);color:var(--tx);word-break:break-all;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.pgc .lb{font:500 11px var(--fm);color:var(--tx3);margin-top:4px}
+.pgc .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}.pgc .gr div{display:flex;flex-direction:column;justify-content:flex-end}
+.pgc .gr span{display:block;font:500 9.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.pgc .gr b{font:600 15px var(--fm);letter-spacing:-.02em;color:var(--tx)}.pgc .gr b.g{color:var(--good)}.pgc .gr b.b{color:var(--bad)}
+@media (max-width:1100px){.pgs{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:800px){.pgs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pgs{grid-template-columns:1fr}}
 .sub-h{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}.sub-h.n{color:var(--tx3)}.crf{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.crt summary{cursor:pointer;list-style:none}.crt summary::-webkit-details-marker{display:none}.crt summary:hover{color:var(--tx)}
 
 @media (max-width:1120px){
@@ -357,15 +375,22 @@ function desenha(){
    h+=`</section>`;}
 
   // páginas
-  {const pm=by(md,r=>r[3]),pl=by(ld,l=>l[3]);const ks=[...new Set([...pm.keys(),...pl.keys()])].map(i=>({k:D.paginas[i],t:agg(pm.get(i)||[]),l:ldsum(pl.get(i)||[])})).sort((x,y)=>y.l.n-x.l.n||y.t.sp-x.t.sp);
-   h+=`<section class="card"><div class="ct"><h2>Páginas de captação</h2></div><div class="pk">
-    <div class="pb"><div class="ml sm">VIEWS DE PÁGINA</div><div class="v">${nf(T.lpv)}</div><div class="s2">no Meta</div></div>
-    <div class="pb"><div class="ml sm">CONVERSÃO PÁGINA</div><div class="v ${cls(cv,M.conv_pagina,true)}">${P(cv,1)}</div><div class="s2">leads (HubSpot) ÷ views (Meta) · meta ${P(M.conv_pagina,0)}</div></div>
-    <div class="pb"><div class="ml sm">CONNECT RATE</div><div class="v ${cls(con,M.connect,true)}">${P(con,1)}</div><div class="s2">views ÷ cliques no link · meta ${P(M.connect,0)}</div></div></div>
-    <div class="tw"><table><thead><tr><th>Página</th><th>Leads</th><th>Leads qualificados</th><th>% qualif.</th><th>Conversão</th><th>Connect rate</th><th>Investimento</th><th>Custo/lead</th><th>Custo/lead qualif.</th></tr></thead><tbody>`;
-   const url={};for(const[k,v]of Object.entries(D.cfg.paginas))url[v]=k;
-   for(const x of ks){const t=x.t,l=x.l;h+=`<tr><td>${x.k} <span class="sm">${url[x.k]?'/'+url[x.k]:''}</span></td><td>${nf(l.n)}</td><td>${nf(l.q)}</td><td class="${cls(dv(l.q*100,l.n),M.tx_qualif,true)}">${P(dv(l.q*100,l.n),0)}</td><td class="${cls(dv(l.n*100,t.lpv),M.conv_pagina,true)}">${P(dv(l.n*100,t.lpv),1)}</td><td class="${cls(dv(t.lpv*100,t.cl),M.connect,true)}">${P(dv(t.lpv*100,t.cl),0)}</td><td>${R(t.sp)}</td><td class="${cls(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</td><td class="${cls(dv(t.sp,l.q),M.cpq)}">${R(dv(t.sp,l.q))}</td></tr>`}
-   h+=`<tr class="tot"><td>Total</td><td>${nf(L.n)}</td><td>${nf(L.q)}</td><td>${P(tq,0)}</td><td>${P(cv,1)}</td><td>${P(con,0)}</td><td>${R(T.sp)}</td><td>${R(cpl)}</td><td>${R(cpq)}</td></tr></tbody></table></div></section>`;}
+  {const pm=by(md,r=>r[3]),pl=by(ld,l=>l[3]);const ks=[...new Set([...pm.keys(),...pl.keys()])].map(i=>({k:D.paginas[i],t:agg(pm.get(i)||[]),l:ldsum(pl.get(i)||[])})).filter(x=>x.t.sp>0||x.l.n>0).sort((x,y)=>y.l.n-x.l.n||y.t.sp-x.t.sp);
+   const PG=D.pags||{};
+   h+=`<section class="card"><div class="ct"><h2>Páginas que rodaram</h2><span class="r">primeira dobra de cada página no celular · ordem por leads · investimento pela URL do anúncio · leads pela página do formulário</span></div><div class="pk">
+    <div class="pb"><div class="v">${nf(T.lpv)}</div><div class="pt">Visitas na página</div><div class="s2">landing page views no Meta</div></div>
+    <div class="pb"><div class="v ${cls(cv,M.conv_pagina,true)}">${P(cv,1)}</div><div class="pt">Conversão da página</div><div class="s2">leads ÷ visitas · meta ${P(M.conv_pagina,0)}</div></div>
+    <div class="pb"><div class="v ${cls(con,M.connect,true)}">${P(con,1)}</div><div class="pt">Connect rate</div><div class="s2">visitas ÷ cliques no link · meta ${P(M.connect,0)}</div></div></div>
+    <div class="pgs">`;
+   ks.forEach((x,i)=>{const t=x.t,l=x.l,g=PG[x.k]||{},yt=g.tipo==='yt',tag=g.href?`a href="${g.href}" target="_blank" rel="noopener" title="Abrir a página"`:'div';
+     const tq_=dv(l.q*100,l.n),cv_=dv(l.n*100,t.lpv),cn_=dv(t.lpv*100,t.cl),cl_=dv(t.sp,l.n),cq_=dv(t.sp,l.q);
+     const m=(r,v,c)=>`<div><span>${r}</span><b class="${c||''}">${v}</b></div>`;
+     h+=`<div class="pgc"><${tag} class="im${g.img?'':' vz'}" style="${g.img?`background-image:url('${g.img}')`:''}"><span class="tg">${yt?'YouTube':'Página'}</span><span class="rk">#${i+1}</span>${g.img?'':`<em>${yt?'link para a live no YouTube<br>campanha de lembrete · sem formulário':'sem imagem da página'}</em>`}</${g.href?'a':'div'}>
+      <div class="bd"><div><${tag} class="nm">${g.url||x.k}</${g.href?'a':'div'}>${g.url&&g.url!==x.k?`<div class="lb">${x.k}</div>`:''}</div>
+      <div class="gr">${m('Investimento',R(t.sp))}${m('Leads',nf(l.n))}${m('Leads qualif.',nf(l.q))}
+       ${m('% Qualif.',P(tq_,0),cls(tq_,M.tx_qualif,true))}${m('Conversão',yt?'—':P(cv_,1),yt?'':cls(cv_,M.conv_pagina,true))}${m('Connect',P(cn_,0),cls(cn_,M.connect,true))}
+       ${m('Custo/lead',R(cl_),cls(cl_,M.cpl))}${m('Custo/lead qualif.',R(cq_),cls(cq_,M.cpq))}${m('Visitas',nf(t.lpv))}</div></div></div>`});
+   h+=`</div></section>`;}
 
   // faixas
   {const fm=by(ld,l=>l[4]);const ks=[...fm.keys()].map(k=>({k,n:fm.get(k).length})).sort((x,y)=>y.n-x.n);const mx=Math.max(1,...ks.map(x=>x.n));

@@ -6,9 +6,17 @@ R = json.load(open(os.path.join(AQUI, 'raw', 'raw.json')))
 TZ = dt.timezone(dt.timedelta(hours=-3))
 act = lambda r, t: sum(float(a['value']) for a in r.get('actions', []) if a['action_type'] == t)
 
+PAGS = {}  # nome da página -> endereço, imagem da primeira dobra (site/pags/<slug>.jpg) e tipo
 def pagina(url):
-    slug = re.sub(r'[?#].*', '', url or '').rstrip('/').split('/')[-1]
-    return CFG['paginas'].get(slug, slug or '—')
+    limpa = re.sub(r'[?#].*', '', url or '').rstrip('/')
+    slug = limpa.split('/')[-1]
+    yt = bool(re.search(r'(youtube\.com|youtu\.be)/', limpa))
+    nome = 'Live no YouTube' if yt else CFG['paginas'].get(slug, slug or '—')
+    if limpa and nome not in PAGS:
+        img = 'pags/%s.jpg' % slug
+        PAGS[nome] = {'url': re.sub(r'^https?://(www\.)?', '', limpa), 'href': limpa if limpa.startswith('http') else '',
+                      'img': img if os.path.exists(os.path.join(AQUI, 'site', img)) else '', 'tipo': 'yt' if yt else 'lp'}
+    return nome
 
 # anúncios: página de destino e miniatura
 ad_pag, cre = {}, {}
@@ -25,6 +33,7 @@ for a in R['ads']:
     d['anuncios'] += 1; d['ativos'] += a.get('effective_status') == 'ACTIVE'
 if R.get('anterior'):  # Meta não liberou /ads nesta rodada
     ad_pag, cre = dict(R['anterior']['ad_pag']), dict(R['anterior']['cre'])
+    for k, v_ in (R['anterior'].get('pags') or {}).items(): PAGS.setdefault(k, v_)
 
 camps, cidx = [], {}
 def ci(id_, nome):
@@ -105,7 +114,7 @@ for s in sorted(R['subs'], key=lambda s: s['submittedAt']):
 agora = dt.datetime.fromisoformat(R['coleta'])
 out = {'cfg': CFG, 'coleta': R['coleta'], 'hora': agora.strftime('%Hh%M'),
        'frac': round((agora.hour * 60 + agora.minute) / 1440, 3),
-       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
+       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'pags': PAGS, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
 os.makedirs(os.path.join(AQUI, 'site'), exist_ok=True)
 json.dump(out, open(os.path.join(AQUI, 'site', 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 sp = sum(r[5] for r in md); print('gasto', round(sp), 'leads', len(leads), 'qualif', sum(l[5] for l in leads), 'sem camp', sum(l[1] < 0 for l in leads), 'lpv', sum(r[8] for r in md))

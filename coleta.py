@@ -110,7 +110,7 @@ except SystemExit:
     try:
         if not CFG.get('url_publica'): raise RuntimeError('sem url_publica no metas.json')
         pub = requests.get(CFG['url_publica'].rstrip('/') + '/data.json', timeout=60).json()
-        anterior = {'ad_pag': pub.get('ad_pag', {}), 'cre': pub.get('cre', {})}
+        anterior = {'ad_pag': pub.get('ad_pag', {}), 'cre': pub.get('cre', {}), 'pags': pub.get('pags', {})}
     except Exception as e:
         print('sem versão publicada', e)
         raise SystemExit(1)
