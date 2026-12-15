@@ -149,6 +149,7 @@ tr.hj td{color:var(--tx2)}
 .cc .ml{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}
 .cc .gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:11px;color:var(--tx3)}
 .cc .gr b{display:block;font:600 12px var(--fm);color:var(--tx)}
+.dsm{color:var(--tx3);font:500 11px var(--fm);letter-spacing:.04em;margin-left:4px}
 /* páginas */
 .pb .pt{font:600 14px var(--fb);color:var(--tx);margin-top:6px}.pb .pt+.s2{margin-top:3px}
 .pgs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -333,7 +334,7 @@ function desenha(){
    h+=`<section class="card"><div class="ct"><h2>Funil dia a dia</h2></div><div class="note">Metas: CPM ${R(M.cpm)} · CTR ${P(M.ctr,0)} · Connect ${P(M.connect,0)} · Conv. página ${P(M.conv_pagina,0)} · Tx qualif. ${P(M.tx_qualif,0)}</div><div class="tw"><table><thead><tr><th>Dia</th><th>Investimento</th><th>Impressões</th><th>CPM</th><th>Cliques</th><th>CTR</th><th>Visitas</th><th>Connect</th><th>Leads</th><th>Conv. página</th><th>Qualificados</th><th>Tx qualif.</th><th>Custo/lead</th><th>Custo/qualif.</th></tr></thead><tbody>`;
    for(const d of dias){const t=agg(dm.get(d)||[]),l=ldsum(dl.get(d)||[]);const hj=d===HOJE;
      const c=(v,m,up)=>hj?'':cls(v,m,up);
-     h+=`<tr class="${hj?'hj':''}"><td>${ddmm(d)}${hj?` · hoje até ${D.hora}`:''}</td><td>${R(t.sp)}</td><td>${nf(t.im)}</td><td class="${c(dv(t.sp*1000,t.im),M.cpm)}">${R(dv(t.sp*1000,t.im))}</td><td>${nf(t.cl)}</td><td class="${c(dv(t.cl*100,t.im),M.ctr,1)}">${P(dv(t.cl*100,t.im))}</td><td>${nf(t.lpv)}</td><td class="${c(dv(t.lpv*100,t.cl),M.connect,1)}">${P(dv(t.lpv*100,t.cl),0)}</td><td>${nf(l.n)}</td><td class="${c(dv(l.n*100,t.lpv),M.conv_pagina,1)}">${P(dv(l.n*100,t.lpv),0)}</td><td>${nf(l.q)}</td><td class="${c(dv(l.q*100,l.n),M.tx_qualif,1)}">${P(dv(l.q*100,l.n),0)}</td><td class="${c(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</td><td class="${c(dv(t.sp,l.q),M.cpq)}">${R(dv(t.sp,l.q))}</td></tr>`}
+     h+=`<tr class="${hj?'hj':''}"><td>${ddmm(d)} <span class="dsm">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][new Date(d+'T12:00:00').getDay()]}</span>${hj?` · hoje até ${D.hora}`:''}</td><td>${R(t.sp)}</td><td>${nf(t.im)}</td><td class="${c(dv(t.sp*1000,t.im),M.cpm)}">${R(dv(t.sp*1000,t.im))}</td><td>${nf(t.cl)}</td><td class="${c(dv(t.cl*100,t.im),M.ctr,1)}">${P(dv(t.cl*100,t.im))}</td><td>${nf(t.lpv)}</td><td class="${c(dv(t.lpv*100,t.cl),M.connect,1)}">${P(dv(t.lpv*100,t.cl),0)}</td><td>${nf(l.n)}</td><td class="${c(dv(l.n*100,t.lpv),M.conv_pagina,1)}">${P(dv(l.n*100,t.lpv),0)}</td><td>${nf(l.q)}</td><td class="${c(dv(l.q*100,l.n),M.tx_qualif,1)}">${P(dv(l.q*100,l.n),0)}</td><td class="${c(dv(t.sp,l.n),M.cpl)}">${R(dv(t.sp,l.n))}</td><td class="${c(dv(t.sp,l.q),M.cpq)}">${R(dv(t.sp,l.q))}</td></tr>`}
    h+=`<tr class="tot"><td>Total</td><td>${R(T.sp)}</td><td>${nf(T.im)}</td><td>${R(cpm)}</td><td>${nf(T.cl)}</td><td>${P(ctr)}</td><td>${nf(T.lpv)}</td><td>${P(con,0)}</td><td>${nf(L.n)}</td><td>${P(cv,0)}</td><td>${nf(L.q)}</td><td>${P(tq,0)}</td><td>${R(cpl)}</td><td>${R(cpq)}</td></tr></tbody></table></div></section>`;}
 
   // campanhas
