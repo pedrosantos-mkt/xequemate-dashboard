@@ -149,7 +149,7 @@ tr.hj td{color:var(--tx2)}
 .cc .ml{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--tx3)}
 .cc .gr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:11px;color:var(--tx3)}
 .cc .gr b{display:block;font:600 12px var(--fm);color:var(--tx)}
-.sub-h{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}.sub-h.n{color:var(--tx3)}
+.sub-h{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}.sub-h.n{color:var(--tx3)}.crf{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.crt summary{cursor:pointer;list-style:none}.crt summary::-webkit-details-marker{display:none}.crt summary:hover{color:var(--tx)}
 
 @media (max-width:1120px){
   .funnel{flex-direction:column}
@@ -206,7 +206,7 @@ const ddmm=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const ddmes=s=>s.slice(8,10)+'/'+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+s.slice(5,7)-1];
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const ndias=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5)+1;
-let D,M,HOJE,F={a:null,b:null},CRI='VD',GR=null,GED=false,GAPI=false,BR=null,MAPA='tq',MAPA_E=[];
+let D,M,HOJE,F={a:null,b:null},CRI='VD',CRM='cpq',GR=null,GED=false,GAPI=false,BR=null,MAPA='tq',MAPA_E=[];
 // tema
 try{const t=localStorage.getItem('xm-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}
 $('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('xm-tema',r.dataset.theme)}catch(e){}};
@@ -417,21 +417,28 @@ function desenha(){
   {const cm=by(md,r=>r[2]),cl=by(ld,l=>l[2]);
    const fmtN=n=>/\[(VD|VID|VIDEO)\]/i.test(n)?'VD':/\[(IMG|EST|ESTATICO)\]/i.test(n)?'IMG':'';
    const all=D.nomes.map((n,i)=>{const t=agg(cm.get(i)||[]),l=ldsum(cl.get(i)||[]);const anuncios=new Set((cm.get(i)||[]).map(r=>r[1])).size;return{n,t,l,anuncios,cpq:dv(t.sp,l.q),ctr:dv(t.cl*100,t.im)}}).filter(x=>x.t.sp>0);
-   const doF=all.filter(x=>fmtN(x.n)===CRI&&((D.cre[x.n]||{}).ativos||0)>0);const MINSP=M.cpq||0,fin=x=>isFinite(x.cpq)?x.cpq:1e12;
-   const ava=doF.filter(x=>x.t.sp>=MINSP),dentro=x=>x.l.q>0&&(!M.cpq||x.cpq<=M.cpq);
-   const best=ava.filter(dentro).sort((x,y)=>fin(x)-fin(y)||y.t.sp-x.t.sp).slice(0,10),worst=ava.filter(x=>!dentro(x)).sort((x,y)=>fin(y)-fin(x)||y.t.sp-x.t.sp).slice(0,10),teste=doF.filter(x=>x.t.sp<MINSP).sort((x,y)=>y.t.sp-x.t.sp);
-   const card=modo=>(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const main=x.l.q>0?[R(x.cpq,2),'Custo/lead qualificado',modo==='t'?'':cls(x.cpq,M.cpq)]:['—','Sem lead qualificado',modo==='t'?'':'b'];
-     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">${modo==='t'?'Em teste':'#'+(i+1)}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div><div>CTR<b>${P(x.ctr)}</b></div><div>Custo/lead<b>${R(dv(x.t.sp,x.l.n),2)}</b></div><div style="grid-column:span 2">Investimento · ${x.anuncios} campanha${x.anuncios===1?'':'s'}<b>${R(x.t.sp,2)}</b></div></div></div></div>`};
-   h+=`<section class="card"><div class="ct"><h2>Criativos · ${CRI==='VD'?'vídeos':'estáticos'} por custo/lead qualificado</h2><div class="seg" style="margin-left:auto" id="cri"><button data-c="VD" class="${CRI==='VD'?'on':''}">Vídeo</button><button data-c="IMG" class="${CRI==='IMG'?'on':''}">Estático</button></div></div>
-   <div class="note">Mesmo criativo somado nas ${D.camps.length} campanhas · lead ligado ao criativo pelo utm_term do formulário · só anúncios ativos agora (${doF.length} ${CRI==='VD'?'vídeos':'estáticos'} ativos com investimento no período) · clique na imagem para abrir o anúncio</div>
-   <div class="note">Só entra no ranking o criativo que já investiu ${R(MINSP)} no período (a meta de custo por lead qualificado) · abaixo disso fica em teste, sem posição</div>
-   <div class="sub-h g">Melhores criativos · dentro da meta de ${R(M.cpq)}</div>${best.length?`<div class="cg">${best.map(card('r')).join('')}</div>`:`<div class="foot">Nenhum criativo avaliado dentro da meta no período</div>`}
-   <div class="sub-h b">Piores criativos · acima da meta ou sem lead qualificado</div>${worst.length?`<div class="cg">${worst.map(card('r')).join('')}</div>`:`<div class="foot">Nenhum criativo avaliado acima da meta no período</div>`}
-   ${teste.length?`<div class="sub-h n">Em teste · investiram menos de ${R(MINSP)} no período</div><div class="cg">${teste.map(card('t')).join('')}</div>`:''}</section>`;}
+   const doF=all.filter(x=>(CRI==='T'||fmtN(x.n)===CRI)&&((D.cre[x.n]||{}).ativos||0)>0);const MINSP=M.cpq||0,MINIM=1000,fin=x=>isFinite(x.cpq)?x.cpq:1e12;
+   const fmtT=CRI==='VD'?'vídeos':CRI==='IMG'?'estáticos':'criativos';
+   const MC={cpq:{t:'custo/lead qualificado',ok:x=>x.t.sp>=MINSP,ord:(x,y)=>fin(x)-fin(y)||(isFinite(x.cpq)?y.t.sp-x.t.sp:x.t.sp-y.t.sp),hb:'menor custo por lead qualificado',hw:'maior custo por lead qualificado ou sem lead qualificado',nota:`Entra no ranking o criativo que já investiu ${R(MINSP)} no período (a meta de custo por lead qualificado) · abaixo disso fica em teste, sem posição`,tst:`investiram menos de ${R(MINSP)} no período`},
+     ctr:{t:'CTR',ok:x=>x.t.im>=MINIM,ord:(x,y)=>y.ctr-x.ctr||y.t.sp-x.t.sp,hb:'maior CTR',hw:'menor CTR',nota:`Entra no ranking o criativo com pelo menos ${nf(MINIM)} impressões no período · meta de CTR ${P(M.ctr)} · abaixo disso fica em teste, sem posição`,tst:`menos de ${nf(MINIM)} impressões no período`},
+     inv:{t:'investimento',ok:()=>true,ord:(x,y)=>y.t.sp-x.t.sp,hb:'maior investimento',hw:'menor investimento',nota:'Todos os criativos ativos com investimento no período entram no ranking',tst:''}},mc=MC[CRM]||MC.cpq;
+   const rk=doF.filter(mc.ok).sort(mc.ord),nb=Math.min(5,Math.ceil(rk.length/2)),best=rk.slice(0,nb),worst=rk.slice(nb).reverse().slice(0,5),teste=doF.filter(x=>!mc.ok(x)).sort((x,y)=>y.t.sp-x.t.sp);
+   const card=modo=>(x,i)=>{const cr=D.cre[x.n]||{},th=cr.thumb,lk=cr.ig||cr.fb||'';const nc=`${x.anuncios} campanha${x.anuncios===1?'':'s'}`,cq=x.l.q>0?R(x.cpq,2):'—';
+     const main=CRM==='ctr'?[P(x.ctr),'CTR',modo==='t'?'':cls(x.ctr,M.ctr,true)]:CRM==='inv'?[R(x.t.sp,2),'Investimento · '+nc,'']:x.l.q>0?[R(x.cpq,2),'Custo/lead qualificado',modo==='t'?'':cls(x.cpq,M.cpq)]:['—','Sem lead qualificado',modo==='t'?'':'b'];
+     const g3=CRM==='ctr'?`<div>Custo/lead qualif.<b>${cq}</b></div>`:`<div>CTR<b>${P(x.ctr)}</b></div>`,g5=CRM==='inv'?`<div style="grid-column:span 2">Custo/lead qualificado<b>${cq}</b></div>`:`<div style="grid-column:span 2">Investimento · ${nc}<b>${R(x.t.sp,2)}</b></div>`;
+     return `<div class="cc"><${lk?`a href="${lk}" target="_blank" rel="noopener" title="Abrir o anúncio no ${cr.ig?'Instagram':'Facebook'}"`:'div'} class="im" style="${th?`background-image:url('${th}')`:''}"><span class="rk">${modo==='t'?'Em teste':'#'+(i+1)}</span>${lk?`<span class="ig"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Ver no ${cr.ig?'Instagram':'Facebook'}</span>`:''}</${lk?'a':'div'}><div class="bd"><div class="nm">${x.n}</div><div><div class="mv ${main[2]}">${main[0]}</div><div class="ml">${main[1]}</div></div><div class="gr"><div>Leads<b>${nf(x.l.n)}</b></div><div>Qualificados<b>${nf(x.l.q)}</b></div>${g3}<div>Custo/lead<b>${R(dv(x.t.sp,x.l.n),2)}</b></div>${g5}</div></div></div>`};
+   const bt=(id,at,ops)=>`<div class="seg" id="${id}">${ops.map(([k,v])=>`<button data-c="${k}" class="${at===k?'on':''}">${v}</button>`).join('')}</div>`;
+   h+=`<section class="card"><div class="ct"><h2>Criativos · top 5 ${fmtT} por ${mc.t}</h2><div class="crf">${bt('crm',CRM,[['inv','Investimento'],['ctr','CTR'],['cpq','Custo/lead qualif.']])}${bt('cri',CRI,[['T','Todos'],['VD','Vídeo'],['IMG','Estático']])}</div></div>
+   <div class="note">Mesmo criativo somado nas ${D.camps.length} campanhas · lead ligado ao criativo pelo utm_term do formulário · só anúncios ativos agora (${doF.length} ${fmtT} ativos com investimento no período) · clique na imagem para abrir o anúncio</div>
+   <div class="note">${mc.nota}</div>
+   <div class="sub-h g">Top ${best.length||5}${CRM==='inv'?'':' melhores'} · ${mc.hb}</div>${best.length?`<div class="cg">${best.map(card('r')).join('')}</div>`:`<div class="foot">Nenhum criativo com volume para entrar no ranking no período</div>`}
+   <div class="sub-h ${CRM==='inv'?'n':'b'}">Top ${worst.length||5}${CRM==='inv'?'':' piores'} · ${mc.hw}</div>${worst.length?`<div class="cg">${worst.map(card('r')).join('')}</div>`:`<div class="foot">${rk.length?'Só há '+rk.length+' criativo'+(rk.length===1?'':'s')+' no ranking — sem lista de piores':'Nenhum criativo com volume para entrar no ranking no período'}</div>`}
+   ${teste.length?`<details class="crt"><summary class="sub-h n">Em teste · ${teste.length} ${teste.length===1?'criativo':'criativos'} · ${mc.tst} · ver</summary><div class="cg">${teste.map(card('t')).join('')}</div></details>`:''}</section>`;}
 
   $('#app').innerHTML=h;menu();
   document.querySelectorAll('.tw table').forEach(t=>{const hs=t.querySelectorAll('thead tr:last-child th');const L=[...hs].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=L[i]||''))});
   document.querySelectorAll('#cri button').forEach(x=>x.onclick=()=>{CRI=x.dataset.c;desenha()});
+  document.querySelectorAll('#crm button').forEach(x=>x.onclick=()=>{CRM=x.dataset.c;desenha()});
   document.querySelectorAll('#mpm button').forEach(x=>x.onclick=()=>{MAPA=x.dataset.m;desenha()});
   {const sv=$('.mapa'),tip=$('#mtip');if(sv&&tip){const cx=sv.parentNode;
     const mostra=(pth,ev)=>{const e=MAPA_E[+pth.dataset.i];if(!e)return;sv.querySelectorAll('path.on').forEach(x=>x.classList.remove('on'));pth.classList.add('on');
