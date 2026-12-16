@@ -55,7 +55,7 @@ try:
         for tent in range(4):
             try:
                 j = requests.get(G, params={'access_token': T, 'ids': ','.join(cids[i:i+25]), 'thumbnail_width': 400, 'thumbnail_height': 400,
-                    'fields': 'thumbnail_url,object_story_spec{link_data{link}},asset_feed_spec{link_urls},effective_instagram_media_id,effective_object_story_id'}, timeout=60).json()
+                    'fields': 'thumbnail_url,video_id,image_hash,object_story_spec{link_data{link,image_hash},video_data{video_id}},asset_feed_spec{link_urls,images{hash},videos{video_id}},effective_instagram_media_id,effective_object_story_id'}, timeout=60).json()
             except Exception as e:
                 print('creatives', e); time.sleep(20); continue
             if 'error' in j:
@@ -110,7 +110,7 @@ except SystemExit:
     try:
         if not CFG.get('url_publica'): raise RuntimeError('sem url_publica no metas.json')
         pub = requests.get(CFG['url_publica'].rstrip('/') + '/data.json', timeout=60).json()
-        anterior = {'ad_pag': pub.get('ad_pag', {}), 'cre': pub.get('cre', {}), 'pags': pub.get('pags', {})}
+        anterior = {'ad_pag': pub.get('ad_pag', {}), 'cre': pub.get('cre', {}), 'pags': pub.get('pags', {}), 'uni': pub.get('uni', {})}
     except Exception as e:
         print('sem versão publicada', e)
         raise SystemExit(1)

@@ -18,16 +18,53 @@ def pagina(url):
                       'img': img if os.path.exists(os.path.join(AQUI, 'site', img)) else '', 'tipo': 'yt' if yt else 'lp'}
     return nome
 
+# Criativo repetido: o mesmo código subido em lotes diferentes (a data entre colchetes muda) vira um só.
+# Vídeo: une pelo código sem a data (o token da Meta não lê o arquivo de vídeo para comparar).
+# Imagem: só une se for o mesmo arquivo (mesmo hash) — o mesmo número em outro lote pode ser outra arte.
+SEMDATA = lambda n: re.sub(r'\[\d{8}\]', '', n)
+EH_VIDEO = lambda n: bool(re.search(r'\[(VD|VID|VIDEO)\]', n, re.I))
+def midia(c):
+    oss = c.get('object_story_spec') or {}; af = c.get('asset_feed_spec') or {}
+    vid = bool(c.get('video_id') or (oss.get('video_data') or {}).get('video_id') or af.get('videos'))
+    hs = {c.get('image_hash'), (oss.get('link_data') or {}).get('image_hash')} | {x.get('hash') for x in (af.get('images') or [])}
+    return vid, {h for h in hs if h}
+tem_video, hashes = {}, {}
+for a in R['ads']:
+    vid, hs = midia(a.get('creative') or {})
+    tem_video[a['name']] = tem_video.get(a['name'], False) or vid
+    hashes.setdefault(a['name'], set()).update(hs)
+por_base = {}
+for n in sorted(set(hashes) | {r['ad_name'] for r in R['ins']}):
+    por_base.setdefault(SEMDATA(n), []).append(n)
+UNI = {}
+for base, ns in por_base.items():
+    if len(ns) < 2: continue
+    if all(tem_video.get(n) or EH_VIDEO(n) for n in ns):
+        for n in ns: UNI[n] = base
+        continue
+    comps = []  # imagens: junta os nomes que compartilham algum arquivo
+    for n in ns:
+        junta = [c for c in comps if any(hashes.get(n, set()) & hashes.get(m, set()) for m in c)]
+        nova = [n] + [m for c in junta for m in c]
+        comps = [c for c in comps if c not in junta] + [nova]
+    multi = [c for c in comps if len(c) > 1]
+    for c in multi:
+        nome = base if len(multi) == 1 else base + '[' + '+'.join(sorted(re.search(r'\[(\d{4})\d{4}\]', m).group(1) for m in c)) + ']'
+        for m in c: UNI[m] = nome
+if R.get('anterior'): UNI = dict(R['anterior'].get('uni') or {})
+uni = lambda n: UNI.get(n, n)
+
 # anúncios: página de destino e miniatura
 ad_pag, cre = {}, {}
-for a in R['ads']:
+for a in sorted(R['ads'], key=lambda a: a['name']):
     c = a.get('creative') or {}
     links = [u.get('website_url') for u in (c.get('asset_feed_spec') or {}).get('link_urls', [])]
     links += [((c.get('object_story_spec') or {}).get('link_data') or {}).get('link')]
     links = [l for l in links if l]
     ad_pag[a['id']] = pagina(links[0]) if links else '—'
-    n = a['name']
-    d = cre.setdefault(n, {'thumb': '', 'ativos': 0, 'anuncios': 0, 'ig': '', 'fb': ''})
+    n = uni(a['name'])
+    d = cre.setdefault(n, {'thumb': '', 'ativos': 0, 'anuncios': 0, 'ig': '', 'fb': '', 'nomes': []})
+    if a['name'] not in d['nomes']: d['nomes'].append(a['name'])
     d['ig'] = d['ig'] or c.get('ig', ''); d['fb'] = d['fb'] or c.get('fb', '')
     d['thumb'] = d['thumb'] or c.get('thumb400') or c.get('thumbnail_url') or ''
     d['anuncios'] += 1; d['ativos'] += a.get('effective_status') == 'ACTIVE'
@@ -58,7 +95,7 @@ def ji(n):
 
 md = []
 for r in R['ins']:
-    md.append([r['date_start'], ci(r['campaign_id'], r['campaign_name']), ni(r['ad_name']), pi(ad_pag.get(r['ad_id'], '—')), ji(r['adset_name']),
+    md.append([r['date_start'], ci(r['campaign_id'], r['campaign_name']), ni(uni(r['ad_name'])), pi(ad_pag.get(r['ad_id'], '—')), ji(r['adset_name']),
                round(float(r['spend']), 2), int(r['impressions']), int(r.get('inline_link_clicks', 0)), int(act(r, 'landing_page_view')), int(act(r, 'lead') + act(r, 'offsite_conversion.fb_pixel_lead'))])
 
 # Estados: sigla, nome, região. O estado do lead vem do DDD do telefone; o da mídia, da região informada pela Meta.
@@ -108,13 +145,13 @@ for s in sorted(R['subs'], key=lambda s: s['submittedAt']):
     c = nome_c.get(camp, -1)
     term = v(s, 'utm_term').strip()
     fx = v(s, 'annualrevenue')
-    leads.append([t.date().isoformat(), c, ni(term) if term else -1, pi(pagina(s.get('pageUrl'))), FAIXAS.index(fx) if fx in FAIXAS else -1,
+    leads.append([t.date().isoformat(), c, ni(uni(term)) if term else -1, pi(pagina(s.get('pageUrl'))), FAIXAS.index(fx) if fx in FAIXAS else -1,
                   0 if fx == FAIXAS[0] or fx not in FAIXAS else 1, 1 if src.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')) else 0, uf_tel(v(s, 'phone'))])
 
 agora = dt.datetime.fromisoformat(R['coleta'])
 out = {'cfg': CFG, 'coleta': R['coleta'], 'hora': agora.strftime('%Hh%M'),
        'frac': round((agora.hour * 60 + agora.minute) / 1440, 3),
-       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'pags': PAGS, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
+       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'pags': PAGS, 'uni': UNI, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
 os.makedirs(os.path.join(AQUI, 'site'), exist_ok=True)
 json.dump(out, open(os.path.join(AQUI, 'site', 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 sp = sum(r[5] for r in md); print('gasto', round(sp), 'leads', len(leads), 'qualif', sum(l[5] for l in leads), 'sem camp', sum(l[1] < 0 for l in leads), 'lpv', sum(r[8] for r in md))
