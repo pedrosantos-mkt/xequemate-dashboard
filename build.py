@@ -132,6 +132,23 @@ FAIXAS = ['Menor que 100 mil por mês', '100 mil a 200 mil por mês', '200 mil a
           '1 milhão a 3 milhões por mês', '3 milhões a 6 milhões por mês', 'Maior que 6 milhões por mês']
 v = lambda s, k: next((x['value'] for x in s['values'] if x['name'] == k), '')
 nome_c = {c['nome']: i for i, c in enumerate(camps)}
+# origem do lead pela UTM do formulário: mídia paga (Meta, Google) ou orgânico (link da bio, stories…), por perfil
+origens = []; oidx = {}
+def oi(nome, pago):
+    if nome not in oidx: oidx[nome] = len(origens); origens.append([nome, pago])
+    return oidx[nome]
+ROT = {'link_bio': 'Link da bio', 'linkbio': 'Link da bio', 'bio': 'Link da bio', 'stories': 'Stories', 'story': 'Stories', 'feed': 'Feed', 'manychat': 'ManyChat',
+       'whatsapp': 'WhatsApp', 'email': 'E-mail', 'youtube': 'YouTube', 'live': 'Live'}
+def origem(s):
+    src = v(s, 'utm_source').strip(); med = v(s, 'utm_medium').strip().lower(); cont = v(s, 'utm_content').strip(); sl = src.lower()
+    if not src and not med: return oi('Sem UTM', 0)
+    if med in ('paid', 'pago', 'cpc', 'ppc', 'ads'):
+        if sl.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')): return oi('Meta Ads · página', 1)
+        if 'google' in sl or sl in ('adwords', 'youtube'): return oi('Google Ads', 1)
+        return oi((src or 'Outra mídia') + ' · pago', 1)
+    nome = ROT.get(sl, src.replace('_', ' ').capitalize() or 'Outras origens')
+    perfil = cont.replace('_', ' ') if cont and '{{' not in cont else ''
+    return oi(nome + (' · ' + perfil if perfil else ''), 0)
 seen = set(); leads = []; envios = 0
 for s in sorted(R['subs'], key=lambda s: s['submittedAt']):
     t = dt.datetime.fromtimestamp(s['submittedAt'] / 1000, TZ)
@@ -146,12 +163,12 @@ for s in sorted(R['subs'], key=lambda s: s['submittedAt']):
     term = v(s, 'utm_term').strip()
     fx = v(s, 'annualrevenue')
     leads.append([t.date().isoformat(), c, ni(uni(term)) if term else -1, pi(pagina(s.get('pageUrl'))), FAIXAS.index(fx) if fx in FAIXAS else -1,
-                  0 if fx == FAIXAS[0] or fx not in FAIXAS else 1, 1 if src.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')) else 0, uf_tel(v(s, 'phone'))])
+                  0 if fx == FAIXAS[0] or fx not in FAIXAS else 1, 1 if src.startswith(('facebook', 'meta', 'fb', 'ig', 'instagram')) else 0, uf_tel(v(s, 'phone')), origem(s)])
 
 agora = dt.datetime.fromisoformat(R['coleta'])
 out = {'cfg': CFG, 'coleta': R['coleta'], 'hora': agora.strftime('%Hh%M'),
        'frac': round((agora.hour * 60 + agora.minute) / 1440, 3),
-       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'pags': PAGS, 'uni': UNI, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
+       'camps': camps, 'nomes': nomes, 'paginas': paginas, 'pags': PAGS, 'uni': UNI, 'origens': origens, 'conj': conj, 'faixas': FAIXAS, 'cre': cre, 'ad_pag': ad_pag, 'md': md, 'leads': leads, 'envios': envios, 'ufs': UFS, 'reg': reg}
 os.makedirs(os.path.join(AQUI, 'site'), exist_ok=True)
 json.dump(out, open(os.path.join(AQUI, 'site', 'data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 sp = sum(r[5] for r in md); print('gasto', round(sp), 'leads', len(leads), 'qualif', sum(l[5] for l in leads), 'sem camp', sum(l[1] < 0 for l in leads), 'lpv', sum(r[8] for r in md))

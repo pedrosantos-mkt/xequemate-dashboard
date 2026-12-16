@@ -151,6 +151,8 @@ tr.hj td{color:var(--tx2)}
 .cc .gr b{display:block;font:600 12px var(--fm);color:var(--tx)}
 .cc .nm .lt{display:block;margin-top:3px;color:var(--tx3);font-size:9.5px;letter-spacing:.02em;word-break:normal}
 .dsm{color:var(--tx3);font:500 11px var(--fm);letter-spacing:.04em;margin-left:4px}
+.pb.dq{background:linear-gradient(135deg,rgba(179,20,28,.30),rgba(113,9,18,.18));border-color:var(--mate)}
+tr.sub{background:rgba(128,128,128,.09)}tr.sub td{font-weight:700}tr.fim td{border-top:1px solid var(--mate)}
 /* páginas */
 .pb .pt{font:600 14px var(--fb);color:var(--tx);margin-top:6px}.pb .pt+.s2{margin-top:3px}
 .pgs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -395,6 +397,24 @@ function desenha(){
    h+=`</div></section>`;}
 
   // faixas
+  // origem dos leads: UTM do formulário (HubSpot) — mídia paga × orgânico e outras
+  if(D.origens){const om=by(ld,l=>l[8]);const O=[...om.keys()].map(i=>({k:(D.origens[i]||['Sem origem',0])[0],pg:!!(D.origens[i]||[0,0])[1],l:ldsum(om.get(i))})).sort((x,y)=>y.l.n-x.l.n);
+   const som=a=>({n:a.reduce((x,o)=>x+o.l.n,0),q:a.reduce((x,o)=>x+o.l.q,0)}),PG=O.filter(o=>o.pg),OR=O.filter(o=>!o.pg),sp=som(PG),so=som(OR);
+   const pc=(a,b)=>P(dv(a*100,b),0),tx=l=>dv(l.q*100,l.n);
+   // investimento: todo o gasto do período na Meta fica na linha da Meta; outras mídias pagas não têm gasto coletado
+   const inv=o=>o.pg&&/^Meta/.test(o.k)?T.sp:NaN;
+   const lin=(nome,l,iv,c)=>`<tr class="${c||''}"><td>${nome}</td><td>${nf(l.n)}</td><td>${nf(l.q)}</td><td class="${c?'':cls(tx(l),M.tx_qualif,true)}">${P(tx(l),0)}</td><td>${R(iv)}</td><td class="${cls(dv(iv,l.n),M.cpl)}">${R(dv(iv,l.n))}</td><td class="${cls(dv(iv,l.q),M.cpq)}">${R(dv(iv,l.q))}</td><td>${pc(l.n,L.n)}</td></tr>`;
+   h+=`<section class="card"><div class="ct"><h2>Origem dos leads</h2><span class="r">HubSpot: leads = pessoas que preencheram o formulário · origem pela UTM do formulário · qualificado = faturamento a partir de R$ 100 mil/mês</span></div><div class="pk">
+    <div class="pb dq"><div class="v">${nf(L.n)}</div><div class="pt">Leads em todas as origens</div><div class="s2">${nf(L.q)} qualificados · ${P(tq,0)} de qualificação</div></div>
+    <div class="pb"><div class="v">${nf(sp.n)}</div><div class="pt">Mídia paga</div><div class="s2">${pc(sp.n,L.n)} dos leads · ${nf(sp.q)} qualificados · ${R(dv(T.sp,sp.n))} por lead</div></div>
+    <div class="pb"><div class="v">${nf(so.n)}</div><div class="pt">Orgânico e outras</div><div class="s2">${pc(so.n,L.n)} dos leads · ${nf(so.q)} qualificados · ${P(tx(so),0)} de qualificação</div></div></div>
+    <div class="tw og"><table><thead><tr><th>Origem</th><th>Leads</th><th>Qualificados</th><th>% qualif.</th><th>Investimento</th><th>Custo/lead</th><th>Custo/lead qualif.</th><th>% dos leads</th></tr></thead><tbody>`;
+   for(const o of PG)h+=lin(o.k,o.l,inv(o));
+   h+=lin('Mídia paga · total',sp,T.sp,'sub');
+   for(const o of OR)h+=lin(o.k,o.l,NaN);
+   h+=lin('Orgânico e outras · total',so,NaN,'sub');
+   h+=lin('Todas as origens',L,NaN,'tot fim');
+   h+=`</tbody></table></div></section>`;}
   {const fm=by(ld,l=>l[4]);const ks=[...fm.keys()].map(k=>({k,n:fm.get(k).length})).sort((x,y)=>y.n-x.n);const mx=Math.max(1,...ks.map(x=>x.n));
    h+=`<section class="card"><div class="ct"><h2>Faixa de faturamento</h2><span class="r">custo = investimento ÷ leads da faixa</span></div><div class="fx">`;
    for(const x of ks)h+=`<div class="fr"><div class="t">${x.k<0?'Não informado':D.faixas[x.k]}</div><div class="bb"><div class="${x.k===0?'lo':''}" style="width:${x.n/mx*100}%"></div></div><div class="q">${nf(x.n)} (${P(x.n*100/L.n,1)}) · ${R(dv(T.sp,x.n))}</div></div>`;
@@ -494,7 +514,7 @@ function desenha(){
 }
 
 // menu de seções: um botão por bloco, rola até ele e marca o bloco visível
-const NOMES=[['Grupos','Grupos'],['Projeção','Projeção'],['Funil dia a dia','Dia a dia'],['Campanhas','Campanhas'],['Público quente','Quente × Frio'],['Vídeo × Estático','Vídeo × Estático'],['Páginas','Páginas'],['Faixa','Faturamento'],['Mapa','Mapa'],['Criativos','Criativos']];
+const NOMES=[['Grupos','Grupos'],['Projeção','Projeção'],['Funil dia a dia','Dia a dia'],['Campanhas','Campanhas'],['Público quente','Quente × Frio'],['Vídeo × Estático','Vídeo × Estático'],['Páginas','Páginas'],['Origem','Origem'],['Faixa','Faturamento'],['Mapa','Mapa'],['Criativos','Criativos']];
 let OBS;
 function menu(){const secs=[...document.querySelectorAll('#app section')];let html='';
   secs.forEach((sec,i)=>{const t=(sec.querySelector('h2')||{}).textContent||'';const n=i===0?'Funil':((NOMES.find(([k])=>t.startsWith(k))||[0,t.split('·')[0].trim()])[1]);
